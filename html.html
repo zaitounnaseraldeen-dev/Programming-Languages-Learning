@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HTML Academy — موسوعة HTML التعليمية</title>
+<style>
+:root{
+  --bg:#07111f; --bg2:#0b1930; --card:#101f35; --card2:#132844;
+  --text:#eef6ff; --muted:#a9bdd4; --primary:#38bdf8; --secondary:#8b5cf6;
+  --accent:#22c55e; --border:#24405f; --code:#06101d; --shadow:0 18px 45px #0006;
+}
+*{box-sizing:border-box;scroll-behavior:smooth}
+body{margin:0;font-family:Arial,Tahoma,sans-serif;background:radial-gradient(circle at top,#17335a 0,#07111f 42%,#040a12 100%);color:var(--text);line-height:1.8}
+header.hero{padding:55px 20px;text-align:center;background:linear-gradient(135deg,#0ea5e9aa,#7c3aedaa),linear-gradient(#07111f,#07111f);border-bottom:1px solid var(--border)}
+.hero h1{font-size:clamp(32px,6vw,64px);margin:0 0 8px}
+.hero p{color:#dbeafe;font-size:18px;margin:0 auto 22px;max-width:850px}
+.controls{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
+button,.nav a{border:1px solid #ffffff22;background:#ffffff12;color:white;padding:10px 16px;border-radius:12px;cursor:pointer;text-decoration:none;font-weight:bold}
+button:hover,.nav a:hover{background:#ffffff22;transform:translateY(-1px)}
+.layout{display:grid;grid-template-columns:250px 1fr;gap:22px;max-width:1400px;margin:auto;padding:25px}
+.sidebar{position:sticky;top:15px;height:max-content;background:#091729dd;border:1px solid var(--border);border-radius:20px;padding:18px;box-shadow:var(--shadow)}
+.sidebar h3{margin-top:0;color:var(--primary)}
+.sidebar a{display:block;color:var(--muted);text-decoration:none;padding:8px 10px;border-radius:9px}
+.sidebar a:hover{color:white;background:#ffffff0d}
+.content{min-width:0}
+section{background:linear-gradient(145deg,#10223a,#0b1728);border:1px solid var(--border);border-radius:22px;padding:28px;margin-bottom:24px;box-shadow:var(--shadow)}
+section h2{color:var(--primary);font-size:28px;margin-top:0}
+.badge{display:inline-block;background:#38bdf822;color:#7dd3fc;border:1px solid #38bdf844;padding:4px 10px;border-radius:999px;font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:15px}
+.card{background:linear-gradient(145deg,#142943,#0d1c30);border:1px solid var(--border);border-radius:16px;padding:18px}
+.card h3{margin-top:0;color:#c4b5fd}
+table{width:100%;border-collapse:collapse;overflow:hidden;border-radius:12px}
+th,td{border:1px solid var(--border);padding:11px;text-align:right}
+th{background:#1e3a5f;color:#e0f2fe}
+pre{direction:ltr;text-align:left;background:var(--code);border:1px solid #1e3a5f;border-radius:14px;padding:18px;overflow:auto;color:#dbeafe;line-height:1.6}
+code{background:#ffffff10;padding:2px 6px;border-radius:5px;color:#7dd3fc}
+.example{background:#091729;border:1px dashed #31577d;border-radius:14px;padding:18px;margin-top:12px}
+.demo{background:#f8fafc;color:#0f172a;border-radius:14px;padding:18px}
+.demo input,.demo textarea,.demo select{padding:9px;border:1px solid #94a3b8;border-radius:7px;margin:5px}
+.demo button{background:#2563eb;color:white;border:0;margin:5px}
+.highlight{background:#fde047;color:#111;padding:2px 5px;border-radius:4px}
+.progress{width:100%;height:15px}
+footer{text-align:center;color:var(--muted);padding:35px}
+[dir="ltr"] th,[dir="ltr"] td{text-align:left}
+.lang-en{display:none}
+body.english .lang-ar{display:none}
+body.english .lang-en{display:block}
+body.english .only-ar{display:none}
+body.english .only-en{display:inline}
+.only-en{display:none}
+@media(max-width:850px){.layout{grid-template-columns:1fr}.sidebar{position:relative;top:0}.sidebar nav{display:grid;grid-template-columns:repeat(2,1fr);gap:5px}}
+@media(max-width:550px){section{padding:19px}.layout{padding:12px}.hero{padding:35px 15px}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="lang-ar">
+    <h1>🚀 موسوعة HTML التعليمية</h1>
+    <p>من الأساسيات إلى المراجعة الشاملة — شرح نظري، أمثلة عملية، وأكواد مرتبة في صفحة واحدة.</p>
+  </div>
+  <div class="lang-en">
+    <h1>🚀 HTML Learning Academy</h1>
+    <p>From fundamentals to complete review — theory, practical examples, and organized code in one page.</p>
+  </div>
+  <div class="controls">
+    <button onclick="toggleLang()">🌐 العربية / English</button>
+    <button onclick="toggleTheme()">☀️ / 🌙</button>
+  </div>
+</header>
+
+<div class="layout">
+<aside class="sidebar">
+  <h3 class="lang-ar">📚 الوحدات</h3><h3 class="lang-en">📚 Units</h3>
+  <nav>
+    <a href="#u1">1 — HTML Basics</a>
+    <a href="#u2">2 — Text & Headings</a>
+    <a href="#u3">3 — Links & Lists</a>
+    <a href="#u4">4 — Forms</a>
+    <a href="#u5">5 — Tables</a>
+    <a href="#u6">6 — Embed</a>
+    <a href="#u7">7 — Media</a>
+    <a href="#u8">8 — Structure</a>
+    <a href="#u9">9 — Review</a>
+    <a href="#ency">10 — Encyclopedia</a>
+  </nav>
+</aside>
+
+<main class="content">
+
+<section id="intro">
+<span class="badge">HTML • 10 Units</span>
+<div class="lang-ar">
+<h2>👋 أهلاً بك</h2>
+<p>هذه الصفحة تجمع الملفات العشرة في مشروع تعليمي واحد. كل وحدة مقسمة إلى <b>نظرية + جدول الوسوم + كود عملي + تجربة مرئية + ملخص</b>.</p>
+</div>
+<div class="lang-en">
+<h2>👋 Welcome</h2>
+<p>This page combines the ten HTML files into one learning project. Each unit includes <b>theory + tag table + practical code + visual demo + summary</b>.</p>
+</div>
+</section>
+
+<section id="u1">
+<div class="lang-ar"><h2>الوحدة 1 — أساسيات HTML</h2><p>HTML هي لغة بناء هيكل صفحات الويب. يبدأ المستند عادةً بـ <code>&lt;!DOCTYPE html&gt;</code> ثم <code>&lt;html&gt;</code> و<code>&lt;head&gt;</code> و<code>&lt;body&gt;</code>.</p></div>
+<div class="lang-en"><h2>Unit 1 — HTML Basics</h2><p>HTML builds the structure of web pages. A document commonly starts with <code>&lt;!DOCTYPE html&gt;</code>, followed by <code>&lt;html&gt;</code>, <code>&lt;head&gt;</code>, and <code>&lt;body&gt;</code>.</p></div>
+<table><tr><th>Tag</th><th class="lang-ar">الوصف</th><th class="lang-en">Description</th></tr>
+<tr><td>&lt;html&gt;</td><td>بداية الصفحة وتحتوي كل العناصر.</td><td class="lang-en">Root of the document.</td></tr>
+<tr><td>&lt;head&gt;</td><td>معلومات الصفحة والروابط.</td><td class="lang-en">Metadata and resources.</td></tr>
+<tr><td>&lt;title&gt;</td><td>عنوان الصفحة في المتصفح.</td><td class="lang-en">Browser tab title.</td></tr>
+<tr><td>&lt;meta charset="UTF-8"&gt;</td><td>دعم الترميز العربي.</td><td class="lang-en">Character encoding.</td></tr>
+<tr><td>&lt;body&gt;</td><td>المحتوى المرئي.</td><td class="lang-en">Visible page content.</td></tr>
+<tr><td>&lt;h1&gt;, &lt;h2&gt;</td><td>عناوين رئيسية وفرعية.</td><td class="lang-en">Headings.</td></tr>
+<tr><td>&lt;p&gt;</td><td>فقرة نصية.</td><td class="lang-en">Paragraph.</td></tr>
+<tr><td>&lt;br&gt;</td><td>سطر جديد.</td><td class="lang-en">Line break.</td></tr>
+<tr><td>&lt;hr&gt;</td><td>فاصل أفقي.</td><td class="lang-en">Horizontal separator.</td></tr></table>
+<div class="example"><b class="lang-ar">الكود العملي</b><b class="lang-en">Practical code</b>
+<pre>&lt;!DOCTYPE html&gt;
+&lt;html lang="ar"&gt;
+&lt;head&gt;
+  &lt;meta charset="UTF-8"&gt;
+  &lt;title&gt;أول صفحة&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;h1&gt;مرحباً بك في HTML&lt;/h1&gt;
+  &lt;p&gt;هذه أول صفحة HTML.&lt;/p&gt;
+  &lt;hr&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre></div>
+</section>
+
+<section id="u2">
+<div class="lang-ar"><h2>الوحدة 2 — النصوص والعناوين</h2><p>نتعلم العناوين من <code>h1</code> إلى <code>h6</code> وتنسيق النص باستخدام <code>strong</code> و<code>em</code> و<code>b</code> و<code>i</code> و<code>u</code>.</p></div>
+<div class="lang-en"><h2>Unit 2 — Text & Headings</h2><p>Learn headings from <code>h1</code> to <code>h6</code> and text formatting with <code>strong</code>, <code>em</code>, <code>b</code>, <code>i</code>, and <code>u</code>.</p></div>
+<div class="demo">
+<h1>H1 Main</h1><h2>H2 Section</h2><h3>H3 Subsection</h3>
+<p><strong>Strong</strong> — <em>Emphasis</em> — <b>Bold</b> — <i>Italic</i> — <u>Underline</u></p>
+</div>
+<pre>&lt;h1&gt;عنوان رئيسي&lt;/h1&gt;
+&lt;h2&gt;عنوان فرعي&lt;/h2&gt;
+&lt;p&gt;نص &lt;strong&gt;مهم&lt;/strong&gt; و&lt;em&gt;مائل&lt;/em&gt; و&lt;u&gt;مسطر&lt;/u&gt;.&lt;/p&gt;</pre>
+</section>
+
+<section id="u3">
+<div class="lang-ar"><h2>الوحدة 3 — الروابط والصور والقوائم</h2><p>نستخدم <code>a</code> للروابط، <code>img</code> للصور، و<code>figure/figcaption</code> للصورة مع تعليق، بالإضافة إلى القوائم.</p></div>
+<div class="lang-en"><h2>Unit 3 — Links, Images & Lists</h2><p>Use <code>a</code> for links, <code>img</code> for images, <code>figure/figcaption</code> for figures, plus ordered and unordered lists.</p></div>
+<div class="grid">
+<div class="card"><h3>🔗 Link</h3><a href="https://www.example.com" target="_blank">Example.com</a><pre>&lt;a href="https://www.example.com" target="_blank"&gt;زيارة&lt;/a&gt;</pre></div>
+<div class="card"><h3>🖼️ Image</h3><div class="example">📷 example.jpg</div><pre>&lt;img src="example.jpg" alt="مثال" width="200"&gt;</pre></div>
+<div class="card"><h3>📋 Lists</h3><ul><li>عنصر 1</li><li>عنصر 2</li></ul><ol><li>أولاً</li><li>ثانياً</li></ol></div>
+</div>
+</section>
+
+<section id="u4">
+<div class="lang-ar"><h2>الوحدة 4 — النماذج والأزرار والتسميات</h2><p>تجمع النماذج بيانات المستخدم باستخدام <code>form</code> و<code>input</code> و<code>textarea</code> و<code>button</code> و<code>label</code>.</p></div>
+<div class="lang-en"><h2>Unit 4 — Forms, Buttons & Labels</h2><p>Forms collect user data using <code>form</code>, <code>input</code>, <code>textarea</code>, <code>button</code>, and <code>label</code>.</p></div>
+<div class="demo">
+<form onsubmit="event.preventDefault();alert(document.body.classList.contains('english')?'Demo submitted!':'تم إرسال النموذج تجريبياً!')">
+<label>الاسم / Name:</label><input type="text" placeholder="اكتب اسمك">
+<label>Email:</label><input type="email" placeholder="example@email.com">
+<br><label>الرسالة / Message:</label><br><textarea rows="3" placeholder="اكتب رسالتك"></textarea><br>
+<button type="submit">إرسال / Submit</button><button type="reset">إعادة تعيين / Reset</button>
+</form></div>
+<pre>&lt;form action="/submit" method="post"&gt;
+  &lt;label for="name"&gt;الاسم:&lt;/label&gt;
+  &lt;input type="text" id="name" name="username"&gt;
+  &lt;textarea name="message"&gt;&lt;/textarea&gt;
+  &lt;button type="submit"&gt;إرسال&lt;/button&gt;
+&lt;/form&gt;</pre>
+</section>
+
+<section id="u5">
+<div class="lang-ar"><h2>الوحدة 5 — الجداول</h2><p>الجداول تنظم البيانات في صفوف وخلايا باستخدام <code>table</code> و<code>tr</code> و<code>th</code> و<code>td</code> و<code>caption</code>.</p></div>
+<div class="lang-en"><h2>Unit 5 — Tables</h2><p>Tables organize data into rows and cells using <code>table</code>, <code>tr</code>, <code>th</code>, <code>td</code>, and <code>caption</code>.</p></div>
+<table><caption>Student Data / بيانات الطلاب</caption><tr><th>Name</th><th>Age</th><th>Grade</th></tr><tr><td>أحمد / Ahmad</td><td>15</td><td>10</td></tr><tr><td>سارة / Sara</td><td>14</td><td>9</td></tr><tr><td>محمد / Mohammad</td><td>16</td><td>11</td></tr></table>
+<pre>&lt;table&gt;
+  &lt;caption&gt;جدول بيانات الطلاب&lt;/caption&gt;
+  &lt;tr&gt;&lt;th&gt;الاسم&lt;/th&gt;&lt;th&gt;العمر&lt;/th&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;أحمد&lt;/td&gt;&lt;td&gt;15&lt;/td&gt;&lt;/tr&gt;
+&lt;/table&gt;</pre>
+</section>
+
+<section id="u6">
+<div class="lang-ar"><h2>الوحدة 6 — النماذج والمحتوى المضمّن</h2><p>تضيف <code>select</code> و<code>option</code> قوائم منسدلة، بينما تستخدم <code>iframe</code> و<code>embed</code> و<code>object</code> لتضمين محتوى خارجي.</p></div>
+<div class="lang-en"><h2>Unit 6 — Forms & Embedded Content</h2><p><code>select</code> and <code>option</code> create dropdowns, while <code>iframe</code>, <code>embed</code>, and <code>object</code> embed external content.</p></div>
+<div class="demo">
+<label>اختر الدولة / Country:</label>
+<select><option>الأردن / Jordan</option><option>السعودية / Saudi Arabia</option><option>مصر / Egypt</option></select>
+</div>
+<pre>&lt;select id="country" name="usercountry"&gt;
+  &lt;option value="jo"&gt;الأردن&lt;/option&gt;
+  &lt;option value="sa"&gt;السعودية&lt;/option&gt;
+&lt;/select&gt;
+
+&lt;iframe src="https://www.example.com" width="300" height="200"&gt;&lt;/iframe&gt;
+&lt;embed src="example.pdf" type="application/pdf"&gt;
+&lt;object data="example.html" type="text/html"&gt;&lt;/object&gt;</pre>
+</section>
+
+<section id="u7">
+<div class="lang-ar"><h2>الوحدة 7 — عناصر HTML العملية</h2><p>نتعلم الوسائط والتوضيح البصري: الصوت، الفيديو، تمييز النص، شريط التقدم، ومؤشر القياس.</p></div>
+<div class="lang-en"><h2>Unit 7 — Practical HTML Elements</h2><p>Learn audio, video, highlighted text, progress bars, and value meters.</p></div>
+<div class="grid">
+<div class="card"><h3>🎵 Audio</h3><audio controls style="width:100%"><source src="audio.mp3" type="audio/mpeg"></audio><pre>&lt;audio controls&gt;&lt;source src="audio.mp3"&gt;&lt;/audio&gt;</pre></div>
+<div class="card"><h3>🎬 Video</h3><video controls width="100%" height="180"><source src="video.mp4" type="video/mp4"></video><pre>&lt;video controls&gt;&lt;source src="video.mp4"&gt;&lt;/video&gt;</pre></div>
+<div class="card"><h3>🟨 Mark</h3><p>هذا <span class="highlight">نص مهم</span>.</p><pre>&lt;mark&gt;نص مهم&lt;/mark&gt;</pre></div>
+<div class="card"><h3>📊 Progress</h3><progress class="progress" value="70" max="100"></progress><pre>&lt;progress value="70" max="100"&gt;&lt;/progress&gt;</pre></div>
+<div class="card"><h3>📏 Meter</h3><meter value=".6" min="0" max="1" style="width:100%"></meter><pre>&lt;meter value="0.6" min="0" max="1"&gt;&lt;/meter&gt;</pre></div>
+</div>
+</section>
+
+<section id="u8">
+<div class="lang-ar"><h2>الوحدة 8 — هيكلة الصفحة وتقسيمها</h2><p>العناصر الدلالية مثل <code>header</code> و<code>nav</code> و<code>section</code> و<code>article</code> و<code>footer</code> تساعد على تنظيم الصفحة، بينما <code>div</code> و<code>span</code> مفيدان للتجميع والتنسيق.</p></div>
+<div class="lang-en"><h2>Unit 8 — Page Structure</h2><p>Semantic elements such as <code>header</code>, <code>nav</code>, <code>section</code>, <code>article</code>, and <code>footer</code> organize pages. <code>div</code> and <code>span</code> are useful for grouping and styling.</p></div>
+<div class="grid">
+<div class="card"><h3>&lt;header&gt;</h3><p>رأس الصفحة أو القسم.</p></div>
+<div class="card"><h3>&lt;nav&gt;</h3><p>روابط التنقل.</p></div>
+<div class="card"><h3>&lt;section&gt;</h3><p>قسم مستقل.</p></div>
+<div class="card"><h3>&lt;article&gt;</h3><p>محتوى مستقل.</p></div>
+<div class="card"><h3>&lt;div&gt;</h3><p>تجميع كتلي.</p></div>
+<div class="card"><h3>&lt;span&gt;</h3><p>تنسيق جزء من النص.</p></div>
+<div class="card"><h3>&lt;footer&gt;</h3><p>ذيل الصفحة.</p></div>
+</div>
+<pre>&lt;header&gt;
+  &lt;h1&gt;عنوان الموقع&lt;/h1&gt;
+  &lt;nav&gt;&lt;a href="#section1"&gt;القسم الأول&lt;/a&gt;&lt;/nav&gt;
+&lt;/header&gt;
+&lt;section id="section1"&gt;
+  &lt;h2&gt;القسم الأول&lt;/h2&gt;
+  &lt;p&gt;محتوى &lt;span&gt;مميز&lt;/span&gt;&lt;/p&gt;
+&lt;/section&gt;
+&lt;article&gt;محتوى مستقل&lt;/article&gt;
+&lt;footer&gt;حقوق النشر&lt;/footer&gt;</pre>
+</section>
+
+<section id="u9">
+<div class="lang-ar"><h2>الوحدة 9 — المراجعة الشاملة</h2><p>هذه الوحدة تجمع أهم الوسوم التي تعلمناها من الوحدات السابقة لتصبح لديك خريطة سريعة لأساسيات HTML.</p></div>
+<div class="lang-en"><h2>Unit 9 — Complete Review</h2><p>A quick reference of the main HTML tags learned throughout the previous units.</p></div>
+<div class="grid">
+<div class="card"><h3>Document</h3><code>html</code> <code>head</code> <code>title</code> <code>meta</code> <code>body</code></div>
+<div class="card"><h3>Text</h3><code>h1-h6</code> <code>p</code> <code>br</code> <code>hr</code> <code>b</code> <code>strong</code> <code>i</code> <code>em</code> <code>u</code> <code>mark</code></div>
+<div class="card"><h3>Media & Links</h3><code>a</code> <code>img</code> <code>figure</code> <code>figcaption</code> <code>audio</code> <code>video</code> <code>source</code></div>
+<div class="card"><h3>Forms</h3><code>form</code> <code>input</code> <code>textarea</code> <code>button</code> <code>label</code> <code>select</code> <code>option</code></div>
+<div class="card"><h3>Tables</h3><code>table</code> <code>caption</code> <code>tr</code> <code>th</code> <code>td</code></div>
+<div class="card"><h3>Structure</h3><code>header</code> <code>nav</code> <code>section</code> <code>article</code> <code>div</code> <code>span</code> <code>footer</code></div>
+<div class="card"><h3>Embedding</h3><code>iframe</code> <code>embed</code> <code>object</code></div>
+<div class="card"><h3>Values</h3><code>progress</code> <code>meter</code></div>
+</div>
+</section>
+
+<section id="ency">
+<div class="lang-ar"><h2>الوحدة 10 — موسوعة HTML التعليمية</h2><p>صفحة جامعة تجمع المفاهيم السابقة في مشروع واحد: مقدمة، دروس، أمثلة، نماذج، جداول، وسائط، تضمين، وهيكلة.</p></div>
+<div class="lang-en"><h2>Unit 10 — HTML Encyclopedia</h2><p>A combined project bringing together the previous concepts: introduction, lessons, examples, forms, tables, media, embedding, and structure.</p></div>
+<div class="demo">
+<header><h2>Mini HTML Project</h2><nav><a href="#u1">Basics</a> · <a href="#u4">Forms</a> · <a href="#u5">Tables</a></nav></header>
+<section><h3>Example Section</h3><p>محتوى داخل <strong>section</strong> مع <span style="color:#2563eb">span</span>.</p></section>
+<article><h3>Article</h3><p>هذا محتوى مستقل داخل article.</p></article>
+<footer>© HTML Academy</footer>
+</div>
+<pre>&lt;header&gt;
+  &lt;h1&gt;موسوعة HTML التعليمية&lt;/h1&gt;
+  &lt;nav&gt;... روابط ...&lt;/nav&gt;
+&lt;/header&gt;
+&lt;section&gt;
+  &lt;h2&gt;الأمثلة&lt;/h2&gt;
+  &lt;p&gt;محتوى مع &lt;span&gt;تمييز&lt;/span&gt;&lt;/p&gt;
+&lt;/section&gt;
+&lt;article&gt;محتوى مستقل&lt;/article&gt;
+&lt;footer&gt;حقوق النشر&lt;/footer&gt;</pre>
+</section>
+
+<footer>
+<div class="lang-ar">🔥 تم دمج الوحدات العشر في صفحة HTML واحدة.</div>
+<div class="lang-en">🔥 All ten units have been merged into one HTML page.</div>
+</footer>
+</main>
+</div>
+
+<script>
+function toggleLang(){
+  const english=document.body.classList.toggle('english');
+  document.documentElement.lang=english?'en':'ar';
+  document.documentElement.dir=english?'ltr':'rtl';
+}
+function toggleTheme(){
+  const dark=document.body.dataset.light==='1';
+  if(dark){
+    document.body.dataset.light='0';
+    document.documentElement.style.setProperty('--bg','#07111f');
+    document.documentElement.style.setProperty('--card','#101f35');
+    document.documentElement.style.setProperty('--text','#eef6ff');
+  }else{
+    document.body.dataset.light='1';
+    document.documentElement.style.setProperty('--bg','#eef6ff');
+    document.documentElement.style.setProperty('--card','#ffffff');
+    document.documentElement.style.setProperty('--text','#10223a');
+    document.body.style.background='linear-gradient(135deg,#e0f2fe,#f5f3ff)';
+  }
+}
+</script>
+</body>
+</html>

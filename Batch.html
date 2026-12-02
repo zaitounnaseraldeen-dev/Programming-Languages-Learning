@@ -1,0 +1,972 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Complete Batch commands guide with examples in Arabic and English.">
+    <title>Batch Commands Guide</title>
+
+```
+<style>
+    * {
+        box-sizing: border-box;
+    }
+
+    :root {
+        --bg: #090512;
+        --bg-secondary: #12091f;
+        --card: rgba(25, 13, 43, 0.88);
+        --card-hover: rgba(37, 20, 61, 0.95);
+        --primary: #9b5cff;
+        --primary-light: #c49aff;
+        --primary-dark: #6d28d9;
+        --text: #f5f3ff;
+        --muted: #b9aecb;
+        --border: rgba(155, 92, 255, 0.22);
+        --code-bg: #08050d;
+    }
+
+    html {
+        scroll-behavior: smooth;
+    }
+
+    body {
+        margin: 0;
+        padding: 0;
+        min-height: 100vh;
+        font-family: "Segoe UI", Arial, sans-serif;
+        background:
+            radial-gradient(circle at 15% 15%, rgba(123, 58, 237, 0.22), transparent 30%),
+            radial-gradient(circle at 85% 10%, rgba(168, 85, 247, 0.16), transparent 28%),
+            linear-gradient(135deg, var(--bg), var(--bg-secondary));
+        color: var(--text);
+    }
+
+    /* Language selector */
+    .language-switcher {
+        position: fixed;
+        top: 20px;
+        right: 20px;
+        z-index: 1000;
+        display: flex;
+        padding: 5px;
+        gap: 4px;
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        background: rgba(15, 8, 25, 0.9);
+        backdrop-filter: blur(12px);
+        box-shadow: 0 8px 30px rgba(0, 0, 0, 0.35);
+    }
+
+    .language-switcher input {
+        display: none;
+    }
+
+    .language-switcher label {
+        padding: 8px 14px;
+        border-radius: 8px;
+        color: var(--muted);
+        cursor: pointer;
+        font-size: 14px;
+        font-weight: 700;
+        transition: 0.25s ease;
+    }
+
+    .language-switcher label:hover {
+        color: white;
+        background: rgba(155, 92, 255, 0.15);
+    }
+
+    #english:checked ~ .language-switcher label[for="english"],
+    #arabic:checked ~ .language-switcher label[for="arabic"] {
+        color: white;
+        background: linear-gradient(
+            135deg,
+            var(--primary-dark),
+            var(--primary)
+        );
+        box-shadow: 0 4px 15px rgba(155, 92, 255, 0.3);
+    }
+
+    .page {
+        width: min(1200px, 92%);
+        margin: auto;
+        padding: 90px 0 50px;
+    }
+
+    /* Hero */
+    .hero {
+        text-align: center;
+        margin-bottom: 55px;
+    }
+
+    .hero-badge {
+        display: inline-block;
+        padding: 8px 16px;
+        margin-bottom: 18px;
+        border: 1px solid var(--border);
+        border-radius: 999px;
+        background: rgba(155, 92, 255, 0.08);
+        color: var(--primary-light);
+        font-size: 14px;
+        font-weight: 700;
+    }
+
+    h1 {
+        margin: 0;
+        font-size: clamp(38px, 6vw, 64px);
+        line-height: 1.1;
+        background: linear-gradient(
+            90deg,
+            #ffffff,
+            var(--primary-light),
+            #ffffff
+        );
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+    }
+
+    .hero p {
+        max-width: 750px;
+        margin: 22px auto 0;
+        color: var(--muted);
+        font-size: 18px;
+        line-height: 1.8;
+    }
+
+    /* Language content */
+    .arabic-content {
+        display: none;
+        direction: rtl;
+    }
+
+    .english-content {
+        display: block;
+        direction: ltr;
+    }
+
+    #arabic:checked ~ .page .english-content {
+        display: none;
+    }
+
+    #arabic:checked ~ .page .arabic-content {
+        display: block;
+    }
+
+    /* Commands grid */
+    .commands-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+        gap: 20px;
+    }
+
+    .cmd {
+        position: relative;
+        overflow: hidden;
+        padding: 24px;
+        border: 1px solid var(--border);
+        border-radius: 18px;
+        background: var(--card);
+        box-shadow: 0 10px 35px rgba(0, 0, 0, 0.22);
+        transition:
+            transform 0.25s ease,
+            border-color 0.25s ease,
+            background 0.25s ease,
+            box-shadow 0.25s ease;
+    }
+
+    .cmd::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 2px;
+        background: linear-gradient(
+            90deg,
+            transparent,
+            var(--primary),
+            transparent
+        );
+        opacity: 0.7;
+    }
+
+    .cmd:hover {
+        transform: translateY(-5px);
+        background: var(--card-hover);
+        border-color: rgba(155, 92, 255, 0.5);
+        box-shadow: 0 15px 45px rgba(109, 40, 217, 0.18);
+    }
+
+    .command-header {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 12px;
+    }
+
+    .number {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        min-width: 36px;
+        height: 36px;
+        border-radius: 10px;
+        background: rgba(155, 92, 255, 0.14);
+        border: 1px solid var(--border);
+        color: var(--primary-light);
+        font-size: 14px;
+        font-weight: 800;
+    }
+
+    code {
+        color: var(--primary-light);
+        font-family: Consolas, "Courier New", monospace;
+        font-size: 18px;
+        font-weight: 800;
+    }
+
+    .description {
+        margin: 0 0 17px;
+        color: var(--muted);
+        font-size: 15px;
+        line-height: 1.7;
+    }
+
+    pre {
+        margin: 0;
+        padding: 16px;
+        overflow-x: auto;
+        border: 1px solid rgba(255, 255, 255, 0.06);
+        border-radius: 12px;
+        background: var(--code-bg);
+        color: #e9ddff;
+        font-family: Consolas, "Courier New", monospace;
+        font-size: 14px;
+        line-height: 1.6;
+    }
+
+    /* Section heading */
+    .section-title {
+        margin: 0 0 25px;
+        font-size: 28px;
+        color: white;
+    }
+
+    .section-title span {
+        color: var(--primary-light);
+    }
+
+    /* Footer */
+    footer {
+        margin-top: 70px;
+        padding: 25px 0;
+        border-top: 1px solid rgba(255, 255, 255, 0.07);
+        text-align: center;
+        color: #8e829f;
+        font-size: 14px;
+    }
+
+    footer strong {
+        color: var(--primary-light);
+    }
+
+    @media (max-width: 650px) {
+        .language-switcher {
+            top: 12px;
+            right: 12px;
+        }
+
+        .page {
+            width: 94%;
+            padding-top: 90px;
+        }
+
+        .commands-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .cmd {
+            padding: 20px;
+        }
+
+        .hero p {
+            font-size: 16px;
+        }
+    }
+</style>
+```
+
+</head>
+
+<body>
+
+<!-- Language controls -->
+
+<input type="radio" name="language" id="english" checked>
+<input type="radio" name="language" id="arabic">
+
+<div class="language-switcher">
+    <label for="english">🇺🇸 English</label>
+    <label for="arabic">🇯🇴 العربية</label>
+</div>
+
+<div class="page">
+
+```
+<!-- ================= ENGLISH ================= -->
+<div class="english-content">
+
+    <header class="hero">
+        <div class="hero-badge">💻 Windows Batch Guide</div>
+
+        <h1>Batch Commands</h1>
+
+        <p>
+            A practical and easy-to-understand reference for common
+            Windows Batch commands, with simple examples for beginners.
+        </p>
+    </header>
+
+    <h2 class="section-title">
+        Complete <span>Command Reference</span>
+    </h2>
+
+    <main class="commands-grid">
+
+        <div class="cmd">
+            <div class="command-header">
+                <div class="number">01</div>
+                <code>echo</code>
+            </div>
+            <p class="description">Print text to the command prompt.</p>
+            <pre>echo Hello World!</pre>
+        </div>
+
+        <div class="cmd">
+            <div class="command-header">
+                <div class="number">02</div>
+                <code>pause</code>
+            </div>
+            <p class="description">Pause execution until the user presses a key.</p>
+            <pre>pause</pre>
+        </div>
+
+        <div class="cmd">
+            <div class="command-header">
+                <div class="number">03</div>
+                <code>cls</code>
+            </div>
+            <p class="description">Clear the command prompt screen.</p>
+            <pre>cls</pre>
+        </div>
+
+        <div class="cmd">
+            <div class="command-header">
+                <div class="number">04</div>
+                <code>cd</code>
+            </div>
+            <p class="description">Change the current directory.</p>
+            <pre>cd C:\Users\Nasr</pre>
+        </div>
+
+        <div class="cmd">
+            <div class="command-header">
+                <div class="number">05</div>
+                <code>dir</code>
+            </div>
+            <p class="description">Display files and folders inside a directory.</p>
+            <pre>dir</pre>
+        </div>
+
+        <div class="cmd">
+            <div class="command-header">
+                <div class="number">06</div>
+                <code>mkdir</code>
+            </div>
+            <p class="description">Create a new directory.</p>
+            <pre>mkdir MyFolder</pre>
+        </div>
+
+        <div class="cmd">
+            <div class="command-header">
+                <div class="number">07</div>
+                <code>rmdir</code>
+            </div>
+            <p class="description">Remove a directory.</p>
+            <pre>rmdir MyFolder</pre>
+        </div>
+
+        <div class="cmd">
+            <div class="command-header">
+                <div class="number">08</div>
+                <code>del</code>
+            </div>
+            <p class="description">Delete a file.</p>
+            <pre>del file.txt</pre>
+        </div>
+
+        <div class="cmd">
+            <div class="command-header">
+                <div class="number">09</div>
+                <code>copy</code>
+            </div>
+            <p class="description">Copy a file to another location.</p>
+            <pre>copy file.txt backup\file.txt</pre>
+        </div>
+
+        <div class="cmd">
+            <div class="command-header">
+                <div class="number">10</div>
+                <code>move</code>
+            </div>
+            <p class="description">Move a file to another location.</p>
+            <pre>move file.txt backup\file.txt</pre>
+        </div>
+
+        <div class="cmd">
+            <div class="command-header">
+                <div class="number">11</div>
+                <code>ren</code>
+            </div>
+            <p class="description">Rename a file or directory.</p>
+            <pre>ren oldname.txt newname.txt</pre>
+        </div>
+
+        <div class="cmd">
+            <div class="command-header">
+                <div class="number">12</div>
+                <code>if</code>
+            </div>
+            <p class="description">Execute a command when a condition is true.</p>
+            <pre>if %age% GEQ 18 echo Allowed</pre>
+        </div>
+
+        <div class="cmd">
+            <div class="command-header">
+                <div class="number">13</div>
+                <code>for</code>
+            </div>
+            <p class="description">Repeat a command multiple times.</p>
+            <pre>for /l %%i in (1,1,5) do echo Number %%i</pre>
+        </div>
+
+        <div class="cmd">
+            <div class="command-header">
+                <div class="number">14</div>
+                <code>set</code>
+            </div>
+            <p class="description">Create or modify an environment variable.</p>
+            <pre>set name=Nasr</pre>
+        </div>
+
+        <div class="cmd">
+            <div class="command-header">
+                <div class="number">15</div>
+                <code>set /p</code>
+            </div>
+            <p class="description">Read input from the user.</p>
+            <pre>set /p name=Enter your name:</pre>
+        </div>
+
+        <div class="cmd">
+            <div class="command-header">
+                <div class="number">16</div>
+                <code>goto</code>
+            </div>
+            <p class="description">Jump to a specific label in a batch script.</p>
+            <pre>goto menu</pre>
+        </div>
+
+        <div class="cmd">
+            <div class="command-header">
+                <div class="number">17</div>
+                <code>:label</code>
+            </div>
+            <p class="description">Define a label that can be used with goto.</p>
+            <pre>:menu</pre>
+        </div>
+
+        <div class="cmd">
+            <div class="command-header">
+                <div class="number">18</div>
+                <code>color</code>
+            </div>
+            <p class="description">Change the colors of the command prompt.</p>
+            <pre>color 0A</pre>
+        </div>
+
+        <div class="cmd">
+            <div class="command-header">
+                <div class="number">19</div>
+                <code>title</code>
+            </div>
+            <p class="description">Change the title of the command prompt window.</p>
+            <pre>title My Batch Program</pre>
+        </div>
+
+        <div class="cmd">
+            <div class="command-header">
+                <div class="number">20</div>
+                <code>start</code>
+            </div>
+            <p class="description">Start a program or open a new window.</p>
+            <pre>start notepad.exe</pre>
+        </div>
+
+        <div class="cmd">
+            <div class="command-header">
+                <div class="number">21</div>
+                <code>exit</code>
+            </div>
+            <p class="description">Close the current batch script or command prompt.</p>
+            <pre>exit</pre>
+        </div>
+
+        <div class="cmd">
+            <div class="command-header">
+                <div class="number">22</div>
+                <code>shutdown</code>
+            </div>
+            <p class="description">Shut down or restart the computer.</p>
+            <pre>shutdown /s /t 60</pre>
+        </div>
+
+        <div class="cmd">
+            <div class="command-header">
+                <div class="number">23</div>
+                <code>tasklist</code>
+            </div>
+            <p class="description">Display currently running processes.</p>
+            <pre>tasklist</pre>
+        </div>
+
+        <div class="cmd">
+            <div class="command-header">
+                <div class="number">24</div>
+                <code>taskkill</code>
+            </div>
+            <p class="description">Terminate a running process.</p>
+            <pre>taskkill /im notepad.exe /f</pre>
+        </div>
+
+        <div class="cmd">
+            <div class="command-header">
+                <div class="number">25</div>
+                <code>ipconfig</code>
+            </div>
+            <p class="description">Display network configuration information.</p>
+            <pre>ipconfig /all</pre>
+        </div>
+
+        <div class="cmd">
+            <div class="command-header">
+                <div class="number">26</div>
+                <code>ping</code>
+            </div>
+            <p class="description">Test network connectivity to a host.</p>
+            <pre>ping google.com</pre>
+        </div>
+
+        <div class="cmd">
+            <div class="command-header">
+                <div class="number">27</div>
+                <code>netstat</code>
+            </div>
+            <p class="description">Display network connections and listening ports.</p>
+            <pre>netstat -an</pre>
+        </div>
+
+        <div class="cmd">
+            <div class="command-header">
+                <div class="number">28</div>
+                <code>fc</code>
+            </div>
+            <p class="description">Compare two files.</p>
+            <pre>fc file1.txt file2.txt</pre>
+        </div>
+
+        <div class="cmd">
+            <div class="command-header">
+                <div class="number">29</div>
+                <code>type</code>
+            </div>
+            <p class="description">Display the contents of a text file.</p>
+            <pre>type file.txt</pre>
+        </div>
+
+        <div class="cmd">
+            <div class="command-header">
+                <div class="number">30</div>
+                <code>more</code>
+            </div>
+            <p class="description">Display text one page at a time.</p>
+            <pre>type file.txt | more</pre>
+        </div>
+
+        <div class="cmd">
+            <div class="command-header">
+                <div class="number">31</div>
+                <code>attrib</code>
+            </div>
+            <p class="description">View or modify file attributes.</p>
+            <pre>attrib +r file.txt</pre>
+        </div>
+
+        <div class="cmd">
+            <div class="command-header">
+                <div class="number">32</div>
+                <code>path</code>
+            </div>
+            <p class="description">Display or modify the system PATH.</p>
+            <pre>path C:\Windows\System32</pre>
+        </div>
+
+        <div class="cmd">
+            <div class="command-header">
+                <div class="number">33</div>
+                <code>help</code>
+            </div>
+            <p class="description">Display available commands and their help information.</p>
+            <pre>help</pre>
+        </div>
+
+    </main>
+
+    <footer>
+        <strong>Batch Commands Guide</strong> · Built for learning
+    </footer>
+</div>
+
+
+<!-- ================= ARABIC ================= -->
+<div class="arabic-content">
+
+    <header class="hero">
+        <div class="hero-badge">💻 دليل Windows Batch</div>
+
+        <h1>أوامر Batch</h1>
+
+        <p>
+            مرجع عملي وسهل لفهم أشهر أوامر Windows Batch،
+            مع أمثلة بسيطة تساعد المبتدئين على تعلم كتابة ملفات Batch.
+        </p>
+    </header>
+
+    <h2 class="section-title">
+        <span>المرجع الكامل</span> للأوامر
+    </h2>
+
+    <main class="commands-grid">
+
+        <div class="cmd">
+            <div class="command-header">
+                <div class="number">01</div>
+                <code>echo</code>
+            </div>
+            <p class="description">طباعة نص داخل موجه الأوامر.</p>
+            <pre>echo مرحباً بالعالم!</pre>
+        </div>
+
+        <div class="cmd">
+            <div class="command-header">
+                <div class="number">02</div>
+                <code>pause</code>
+            </div>
+            <p class="description">إيقاف التنفيذ مؤقتًا حتى يضغط المستخدم على زر.</p>
+            <pre>pause</pre>
+        </div>
+
+        <div class="cmd">
+            <div class="command-header">
+                <div class="number">03</div>
+                <code>cls</code>
+            </div>
+            <p class="description">مسح محتويات شاشة موجه الأوامر.</p>
+            <pre>cls</pre>
+        </div>
+
+        <div class="cmd">
+            <div class="command-header">
+                <div class="number">04</div>
+                <code>cd</code>
+            </div>
+            <p class="description">تغيير المسار أو المجلد الحالي.</p>
+            <pre>cd C:\Users\Nasr</pre>
+        </div>
+
+        <div class="cmd">
+            <div class="command-header">
+                <div class="number">05</div>
+                <code>dir</code>
+            </div>
+            <p class="description">عرض الملفات والمجلدات الموجودة داخل المسار.</p>
+            <pre>dir</pre>
+        </div>
+
+        <div class="cmd">
+            <div class="command-header">
+                <div class="number">06</div>
+                <code>mkdir</code>
+            </div>
+            <p class="description">إنشاء مجلد جديد.</p>
+            <pre>mkdir MyFolder</pre>
+        </div>
+
+        <div class="cmd">
+            <div class="command-header">
+                <div class="number">07</div>
+                <code>rmdir</code>
+            </div>
+            <p class="description">حذف مجلد.</p>
+            <pre>rmdir MyFolder</pre>
+        </div>
+
+        <div class="cmd">
+            <div class="command-header">
+                <div class="number">08</div>
+                <code>del</code>
+            </div>
+            <p class="description">حذف ملف.</p>
+            <pre>del file.txt</pre>
+        </div>
+
+        <div class="cmd">
+            <div class="command-header">
+                <div class="number">09</div>
+                <code>copy</code>
+            </div>
+            <p class="description">نسخ ملف إلى مكان آخر.</p>
+            <pre>copy file.txt backup\file.txt</pre>
+        </div>
+
+        <div class="cmd">
+            <div class="command-header">
+                <div class="number">10</div>
+                <code>move</code>
+            </div>
+            <p class="description">نقل ملف إلى مكان آخر.</p>
+            <pre>move file.txt backup\file.txt</pre>
+        </div>
+
+        <div class="cmd">
+            <div class="command-header">
+                <div class="number">11</div>
+                <code>ren</code>
+            </div>
+            <p class="description">إعادة تسمية ملف أو مجلد.</p>
+            <pre>ren oldname.txt newname.txt</pre>
+        </div>
+
+        <div class="cmd">
+            <div class="command-header">
+                <div class="number">12</div>
+                <code>if</code>
+            </div>
+            <p class="description">تنفيذ أمر عندما يتحقق شرط معين.</p>
+            <pre>if %age% GEQ 18 echo مسموح</pre>
+        </div>
+
+        <div class="cmd">
+            <div class="command-header">
+                <div class="number">13</div>
+                <code>for</code>
+            </div>
+            <p class="description">تكرار تنفيذ أمر عدة مرات.</p>
+            <pre>for /l %%i in (1,1,5) do echo رقم %%i</pre>
+        </div>
+
+        <div class="cmd">
+            <div class="command-header">
+                <div class="number">14</div>
+                <code>set</code>
+            </div>
+            <p class="description">إنشاء أو تعديل متغير في النظام.</p>
+            <pre>set name=Nasr</pre>
+        </div>
+
+        <div class="cmd">
+            <div class="command-header">
+                <div class="number">15</div>
+                <code>set /p</code>
+            </div>
+            <p class="description">الحصول على إدخال من المستخدم.</p>
+            <pre>set /p name=ادخل اسمك:</pre>
+        </div>
+
+        <div class="cmd">
+            <div class="command-header">
+                <div class="number">16</div>
+                <code>goto</code>
+            </div>
+            <p class="description">الانتقال إلى نقطة محددة داخل ملف Batch.</p>
+            <pre>goto menu</pre>
+        </div>
+
+        <div class="cmd">
+            <div class="command-header">
+                <div class="number">17</div>
+                <code>:label</code>
+            </div>
+            <p class="description">إنشاء نقطة يمكن الانتقال إليها باستخدام goto.</p>
+            <pre>:menu</pre>
+        </div>
+
+        <div class="cmd">
+            <div class="command-header">
+                <div class="number">18</div>
+                <code>color</code>
+            </div>
+            <p class="description">تغيير ألوان شاشة موجه الأوامر.</p>
+            <pre>color 0A</pre>
+        </div>
+
+        <div class="cmd">
+            <div class="command-header">
+                <div class="number">19</div>
+                <code>title</code>
+            </div>
+            <p class="description">تغيير عنوان نافذة موجه الأوامر.</p>
+            <pre>title برنامج Batch الخاص بي</pre>
+        </div>
+
+        <div class="cmd">
+            <div class="command-header">
+                <div class="number">20</div>
+                <code>start</code>
+            </div>
+            <p class="description">تشغيل برنامج أو فتح نافذة جديدة.</p>
+            <pre>start notepad.exe</pre>
+        </div>
+
+        <div class="cmd">
+            <div class="command-header">
+                <div class="number">21</div>
+                <code>exit</code>
+            </div>
+            <p class="description">إغلاق ملف Batch أو موجه الأوامر الحالي.</p>
+            <pre>exit</pre>
+        </div>
+
+        <div class="cmd">
+            <div class="command-header">
+                <div class="number">22</div>
+                <code>shutdown</code>
+            </div>
+            <p class="description">إيقاف تشغيل الكمبيوتر أو إعادة تشغيله.</p>
+            <pre>shutdown /s /t 60</pre>
+        </div>
+
+        <div class="cmd">
+            <div class="command-header">
+                <div class="number">23</div>
+                <code>tasklist</code>
+            </div>
+            <p class="description">عرض العمليات التي تعمل حاليًا على النظام.</p>
+            <pre>tasklist</pre>
+        </div>
+
+        <div class="cmd">
+            <div class="command-header">
+                <div class="number">24</div>
+                <code>taskkill</code>
+            </div>
+            <p class="description">إيقاف عملية تعمل حاليًا.</p>
+            <pre>taskkill /im notepad.exe /f</pre>
+        </div>
+
+        <div class="cmd">
+            <div class="command-header">
+                <div class="number">25</div>
+                <code>ipconfig</code>
+            </div>
+            <p class="description">عرض معلومات إعدادات الشبكة.</p>
+            <pre>ipconfig /all</pre>
+        </div>
+
+        <div class="cmd">
+            <div class="command-header">
+                <div class="number">26</div>
+                <code>ping</code>
+            </div>
+            <p class="description">اختبار الاتصال بجهاز أو خادم عبر الشبكة.</p>
+            <pre>ping google.com</pre>
+        </div>
+
+        <div class="cmd">
+            <div class="command-header">
+                <div class="number">27</div>
+                <code>netstat</code>
+            </div>
+            <p class="description">عرض اتصالات الشبكة والمنافذ التي تستمع حاليًا.</p>
+            <pre>netstat -an</pre>
+        </div>
+
+        <div class="cmd">
+            <div class="command-header">
+                <div class="number">28</div>
+                <code>fc</code>
+            </div>
+            <p class="description">مقارنة محتوى ملفين.</p>
+            <pre>fc file1.txt file2.txt</pre>
+        </div>
+
+        <div class="cmd">
+            <div class="command-header">
+                <div class="number">29</div>
+                <code>type</code>
+            </div>
+            <p class="description">عرض محتوى ملف نصي.</p>
+            <pre>type file.txt</pre>
+        </div>
+
+        <div class="cmd">
+            <div class="command-header">
+                <div class="number">30</div>
+                <code>more</code>
+            </div>
+            <p class="description">عرض النصوص صفحة بعد صفحة.</p>
+            <pre>type file.txt | more</pre>
+        </div>
+
+        <div class="cmd">
+            <div class="command-header">
+                <div class="number">31</div>
+                <code>attrib</code>
+            </div>
+            <p class="description">عرض أو تعديل خصائص الملفات.</p>
+            <pre>attrib +r file.txt</pre>
+        </div>
+
+        <div class="cmd">
+            <div class="command-header">
+                <div class="number">32</div>
+                <code>path</code>
+            </div>
+            <p class="description">عرض أو تعديل مسار النظام PATH.</p>
+            <pre>path C:\Windows\System32</pre>
+        </div>
+
+        <div class="cmd">
+            <div class="command-header">
+                <div class="number">33</div>
+                <code>help</code>
+            </div>
+            <p class="description">عرض الأوامر المتاحة ومعلومات المساعدة الخاصة بها.</p>
+            <pre>help</pre>
+        </div>
+
+    </main>
+
+    <footer>
+        <strong>دليل أوامر Batch</strong> · تم إنشاؤه للتعلم
+    </footer>
+
+</div>
+```
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,791 @@
+<!DOCTYPE html>
+
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>JavaScript Functions Reference</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Cairo', Arial, sans-serif;
+    margin: 0;
+    padding: 30px;
+    min-height: 100vh;
+    background:
+        radial-gradient(circle at top left, rgba(168, 85, 247, 0.18), transparent 30%),
+        radial-gradient(circle at bottom right, rgba(124, 58, 237, 0.18), transparent 30%),
+        #0d0817;
+    color: #f5f3ff;
+    direction: rtl;
+}
+
+/* Language Button */
+#languageBtn {
+    position: fixed;
+    top: 20px;
+    left: 20px;
+    z-index: 9999;
+    padding: 11px 18px;
+    border: 1px solid #8b5cf6;
+    border-radius: 10px;
+    background: rgba(30, 20, 50, 0.95);
+    color: #e9d5ff;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.35);
+    transition: 0.25s ease;
+}
+
+#languageBtn:hover {
+    background: #7c3aed;
+    color: white;
+    transform: translateY(-2px);
+    box-shadow: 0 10px 30px rgba(124,58,237,0.35);
+}
+
+/* Header */
+.header {
+    max-width: 1400px;
+    margin: 40px auto 35px;
+    text-align: center;
+}
+
+.header h1 {
+    margin: 0 0 12px;
+    font-size: clamp(28px, 5vw, 44px);
+    color: #d8b4fe;
+    text-shadow: 0 0 25px rgba(168,85,247,0.35);
+}
+
+.header p {
+    margin: 0 auto;
+    max-width: 750px;
+    color: #aaa0bd;
+    font-size: 16px;
+    line-height: 1.8;
+}
+
+/* Table Wrapper */
+.table-wrapper {
+    max-width: 1400px;
+    margin: auto;
+    overflow-x: auto;
+    border-radius: 18px;
+    border: 1px solid #35204f;
+    box-shadow:
+        0 20px 60px rgba(0,0,0,0.45),
+        0 0 40px rgba(124,58,237,0.06);
+}
+
+/* Table */
+table {
+    width: 100%;
+    min-width: 950px;
+    border-collapse: collapse;
+    background: #120d1d;
+}
+
+th,
+td {
+    padding: 18px;
+    text-align: center;
+    border-bottom: 1px solid #2a1b3b;
+    vertical-align: top;
+}
+
+th {
+    background: linear-gradient(135deg, #5b21b6, #7c3aed);
+    color: white;
+    font-size: 16px;
+    font-weight: 700;
+    position: sticky;
+    top: 0;
+    z-index: 5;
+}
+
+tbody tr {
+    transition: 0.2s ease;
+}
+
+tbody tr:hover {
+    background: rgba(124,58,237,0.08);
+}
+
+/* Number */
+td:first-child {
+    color: #c084fc;
+    font-weight: 700;
+    font-size: 17px;
+    width: 70px;
+}
+
+/* Function Name */
+td:nth-child(2) {
+    color: #e9d5ff;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+/* Description */
+td:nth-child(3) {
+    color: #c8bfd5;
+    line-height: 1.8;
+}
+
+/* Code */
+code {
+    display: block;
+    background: #0b0711;
+    color: #d8b4fe;
+    padding: 14px;
+    border-radius: 10px;
+    border: 1px solid #332047;
+    overflow-x: auto;
+    text-align: left;
+    direction: ltr;
+    font-family: Consolas, Monaco, monospace;
+    font-size: 13px;
+    line-height: 1.8;
+    box-shadow: inset 0 0 15px rgba(124,58,237,0.04);
+}
+
+code br {
+    line-height: 1.8;
+}
+
+/* Footer */
+.footer {
+    max-width: 1400px;
+    margin: 30px auto 10px;
+    text-align: center;
+    color: #766982;
+    font-size: 13px;
+}
+
+/* English Mode */
+body.english {
+    direction: ltr;
+}
+
+body.english #languageBtn {
+    left: auto;
+    right: 20px;
+}
+
+body.english .header {
+    direction: ltr;
+}
+
+body.english th,
+body.english td {
+    text-align: center;
+}
+
+body.english td:nth-child(3) {
+    text-align: left;
+}
+
+body.english .footer {
+    direction: ltr;
+}
+
+/* Mobile */
+@media (max-width: 700px) {
+    body {
+        padding: 15px;
+    }
+
+    .header {
+        margin-top: 70px;
+    }
+
+    .header h1 {
+        font-size: 28px;
+    }
+
+    .header p {
+        font-size: 14px;
+    }
+
+    th,
+    td {
+        padding: 13px;
+    }
+
+    code {
+        font-size: 12px;
+    }
+}
+</style>
+
+</head>
+
+<body>
+
+<button id="languageBtn" onclick="toggleLanguage()">English</button>
+
+<header class="header">
+    <h1 id="pageTitle">📘 جدول دوال JavaScript</h1>
+    <p id="pageDescription">
+        مرجع تعليمي يحتوي على 50 دالة وطريقة مهمة في JavaScript مع شرح مبسط وأمثلة عملية.
+    </p>
+</header>
+
+<div class="table-wrapper">
+<table>
+
+<thead>
+<tr>
+    <th id="numberHeader">الرقم</th>
+    <th id="functionHeader">الدالة / الطريقة</th>
+    <th id="descriptionHeader">الشرح</th>
+    <th id="codeHeader">الكود</th>
+</tr>
+</thead>
+
+<tbody>
+
+<tr>
+<td>1</td>
+<td>.length</td>
+<td data-ar="تُستخدم لمعرفة طول النصوص أو المصفوفات." data-en="Used to get the length of strings or arrays.">
+تُستخدم لمعرفة طول النصوص أو المصفوفات.
+</td>
+<td><code>let name = "Nasr";<br>console.log(name.length); // 4</code></td>
+</tr>
+
+<tr>
+<td>2</td>
+<td>.toUpperCase()</td>
+<td data-ar="تحويل النص إلى أحرف كبيرة." data-en="Converts text to uppercase letters.">
+تحويل النص إلى أحرف كبيرة.
+</td>
+<td><code>let text = "hello";<br>console.log(text.toUpperCase()); // HELLO</code></td>
+</tr>
+
+<tr>
+<td>3</td>
+<td>.toLowerCase()</td>
+<td data-ar="تحويل النص إلى أحرف صغيرة." data-en="Converts text to lowercase letters.">
+تحويل النص إلى أحرف صغيرة.
+</td>
+<td><code>let text = "HELLO";<br>console.log(text.toLowerCase()); // hello</code></td>
+</tr>
+
+<tr>
+<td>4</td>
+<td>.slice()</td>
+<td data-ar="أخذ جزء من النص أو المصفوفة بين رقم البداية والنهاية." data-en="Extracts part of a string or array between a start and end index.">
+أخذ جزء من النص أو المصفوفة بين رقم البداية والنهاية.
+</td>
+<td><code>let text = "Hello";<br>console.log(text.slice(1,3)); // el</code></td>
+</tr>
+
+<tr>
+<td>5</td>
+<td>.replace()</td>
+<td data-ar="استبدال جزء من النص بجزء آخر." data-en="Replaces part of a string with another value.">
+استبدال جزء من النص بجزء آخر.
+</td>
+<td><code>let text = "Hello Nasr";<br>console.log(text.replace("Nasr", "World"));</code></td>
+</tr>
+
+<tr>
+<td>6</td>
+<td>.push()</td>
+<td data-ar="إضافة عنصر جديد في نهاية المصفوفة." data-en="Adds a new element to the end of an array.">
+إضافة عنصر جديد في نهاية المصفوفة.
+</td>
+<td><code>let fruits = ["Apple","Banana"];<br>fruits.push("Orange");<br>console.log(fruits);</code></td>
+</tr>
+
+<tr>
+<td>7</td>
+<td>.pop()</td>
+<td data-ar="حذف آخر عنصر من المصفوفة." data-en="Removes the last element from an array.">
+حذف آخر عنصر من المصفوفة.
+</td>
+<td><code>let fruits = ["Apple","Banana","Orange"];<br>fruits.pop();<br>console.log(fruits);</code></td>
+</tr>
+
+<tr>
+<td>8</td>
+<td>.shift()</td>
+<td data-ar="حذف أول عنصر من المصفوفة." data-en="Removes the first element from an array.">
+حذف أول عنصر من المصفوفة.
+</td>
+<td><code>let fruits = ["Apple","Banana","Orange"];<br>fruits.shift();<br>console.log(fruits);</code></td>
+</tr>
+
+<tr>
+<td>9</td>
+<td>.unshift()</td>
+<td data-ar="إضافة عنصر جديد في بداية المصفوفة." data-en="Adds a new element to the beginning of an array.">
+إضافة عنصر جديد في بداية المصفوفة.
+</td>
+<td><code>let fruits = ["Banana","Orange"];<br>fruits.unshift("Apple");<br>console.log(fruits);</code></td>
+</tr>
+
+<tr>
+<td>10</td>
+<td>Math.round()</td>
+<td data-ar="تقريب الرقم لأقرب عدد صحيح." data-en="Rounds a number to the nearest integer.">
+تقريب الرقم لأقرب عدد صحيح.
+</td>
+<td><code>let num = 4.7;<br>console.log(Math.round(num)); // 5</code></td>
+</tr>
+
+<tr>
+<td>11</td>
+<td>Math.floor()</td>
+<td data-ar="تقريب الرقم إلى الأسفل." data-en="Rounds a number down to the nearest integer.">
+تقريب الرقم إلى الأسفل.
+</td>
+<td><code>let num = 4.9;<br>console.log(Math.floor(num)); // 4</code></td>
+</tr>
+
+<tr>
+<td>12</td>
+<td>Math.ceil()</td>
+<td data-ar="تقريب الرقم إلى الأعلى." data-en="Rounds a number up to the nearest integer.">
+تقريب الرقم إلى الأعلى.
+</td>
+<td><code>let num = 4.1;<br>console.log(Math.ceil(num)); // 5</code></td>
+</tr>
+
+<tr>
+<td>13</td>
+<td>Math.random()</td>
+<td data-ar="إرجاع رقم عشوائي بين 0 و1." data-en="Returns a random number between 0 and 1.">
+إرجاع رقم عشوائي بين 0 و1.
+</td>
+<td><code>console.log(Math.random());</code></td>
+</tr>
+
+<tr>
+<td>14</td>
+<td>document.getElementById()</td>
+<td data-ar="اختيار عنصر في الصفحة باستخدام المعرف الخاص به." data-en="Selects an element using its ID.">
+اختيار عنصر في الصفحة باستخدام المعرف الخاص به.
+</td>
+<td><code>&lt;h1 id="title"&gt;Hello&lt;/h1&gt;<br>let el = document.getElementById("title");<br>console.log(el.innerText);</code></td>
+</tr>
+
+<tr>
+<td>15</td>
+<td>document.querySelector()</td>
+<td data-ar="اختيار عنصر في الصفحة باستخدام CSS Selector." data-en="Selects an element using a CSS selector.">
+اختيار عنصر في الصفحة باستخدام CSS Selector.
+</td>
+<td><code>&lt;p class="text"&gt;Hello&lt;/p&gt;<br>let el = document.querySelector(".text");</code></td>
+</tr>
+
+<tr>
+<td>16</td>
+<td>innerText</td>
+<td data-ar="قراءة أو تغيير النص الموجود داخل العنصر." data-en="Reads or changes the text inside an element.">
+قراءة أو تغيير النص الموجود داخل العنصر.
+</td>
+<td><code>let el = document.getElementById("title");<br>el.innerText = "Hello World";</code></td>
+</tr>
+
+<tr>
+<td>17</td>
+<td>innerHTML</td>
+<td data-ar="قراءة أو تغيير المحتوى الداخلي للعنصر بما فيه HTML." data-en="Reads or changes an element's HTML content.">
+قراءة أو تغيير المحتوى الداخلي للعنصر بما فيه HTML.
+</td>
+<td><code>let el = document.getElementById("content");<br>el.innerHTML = "&lt;b&gt;Hello World&lt;/b&gt;";</code></td>
+</tr>
+
+<tr>
+<td>18</td>
+<td>style</td>
+<td data-ar="تغيير خصائص CSS للعنصر مثل اللون والحجم." data-en="Changes CSS properties such as color and size.">
+تغيير خصائص CSS للعنصر مثل اللون والحجم.
+</td>
+<td><code>let el = document.getElementById("title");<br>el.style.color = "purple";<br>el.style.fontSize = "30px";</code></td>
+</tr>
+
+<tr>
+<td>19</td>
+<td>addEventListener()</td>
+<td data-ar="إضافة حدث للعنصر مثل الضغط على زر." data-en="Adds an event listener to an element, such as a button click.">
+إضافة حدث للعنصر مثل الضغط على زر.
+</td>
+<td><code>let btn = document.getElementById("myBtn");<br>btn.addEventListener("click", function(){<br>alert("Clicked!");<br>});</code></td>
+</tr>
+
+<tr>
+<td>20</td>
+<td>console.log()</td>
+<td data-ar="عرض النتائج أو المعلومات في وحدة التحكم." data-en="Displays values or information in the browser console.">
+عرض النتائج أو المعلومات في وحدة التحكم.
+</td>
+<td><code>console.log("Hello World");</code></td>
+</tr>
+
+<tr>
+<td>21</td>
+<td>Array.slice()</td>
+<td data-ar="أخذ جزء من المصفوفة دون تعديل المصفوفة الأصلية." data-en="Extracts part of an array without modifying the original array.">
+أخذ جزء من المصفوفة دون تعديل المصفوفة الأصلية.
+</td>
+<td><code>let arr = [1,2,3,4,5];<br>console.log(arr.slice(1,3)); // [2,3]</code></td>
+</tr>
+
+<tr>
+<td>22</td>
+<td>Array.splice()</td>
+<td data-ar="إزالة أو إضافة عناصر في أي موقع داخل المصفوفة." data-en="Adds or removes elements at any position in an array.">
+إزالة أو إضافة عناصر في أي موقع داخل المصفوفة.
+</td>
+<td><code>let arr = [1,2,3,4];<br>arr.splice(1,2);<br>console.log(arr); // [1,4]</code></td>
+</tr>
+
+<tr>
+<td>23</td>
+<td>Array.map()</td>
+<td data-ar="إنشاء مصفوفة جديدة بعد تطبيق دالة على كل عنصر." data-en="Creates a new array by applying a function to every element.">
+إنشاء مصفوفة جديدة بعد تطبيق دالة على كل عنصر.
+</td>
+<td><code>let nums = [1,2,3];<br>let doubled = nums.map(x =&gt; x * 2);<br>console.log(doubled);</code></td>
+</tr>
+
+<tr>
+<td>24</td>
+<td>Array.filter()</td>
+<td data-ar="إنشاء مصفوفة جديدة تحتوي على العناصر التي تحقق شرطًا معينًا." data-en="Creates a new array containing elements that pass a condition.">
+إنشاء مصفوفة جديدة تحتوي على العناصر التي تحقق شرطًا معينًا.
+</td>
+<td><code>let nums = [1,2,3,4];<br>let even = nums.filter(x =&gt; x % 2 === 0);<br>console.log(even);</code></td>
+</tr>
+
+<tr>
+<td>25</td>
+<td>Array.reduce()</td>
+<td data-ar="دمج عناصر المصفوفة في قيمة واحدة باستخدام دالة." data-en="Reduces array elements into a single value using a function.">
+دمج عناصر المصفوفة في قيمة واحدة باستخدام دالة.
+</td>
+<td><code>let nums = [1,2,3];<br>let sum = nums.reduce((a,b) =&gt; a+b, 0);<br>console.log(sum);</code></td>
+</tr>
+
+<tr>
+<td>26</td>
+<td>Array.includes()</td>
+<td data-ar="التحقق من وجود عنصر معين داخل المصفوفة." data-en="Checks whether an array contains a specific element.">
+التحقق من وجود عنصر معين داخل المصفوفة.
+</td>
+<td><code>let fruits = ["Apple","Banana"];<br>console.log(fruits.includes("Banana")); // true</code></td>
+</tr>
+
+<tr>
+<td>27</td>
+<td>Array.indexOf()</td>
+<td data-ar="إيجاد موقع عنصر معين داخل المصفوفة." data-en="Finds the index of a specific element in an array.">
+إيجاد موقع عنصر معين داخل المصفوفة.
+</td>
+<td><code>let fruits = ["Apple","Banana","Orange"];<br>console.log(fruits.indexOf("Banana")); // 1</code></td>
+</tr>
+
+<tr>
+<td>28</td>
+<td>prompt()</td>
+<td data-ar="إظهار نافذة تسمح للمستخدم بإدخال نص." data-en="Displays a dialog that allows the user to enter text.">
+إظهار نافذة تسمح للمستخدم بإدخال نص.
+</td>
+<td><code>let name = prompt("What is your name?");<br>console.log("Hello " + name);</code></td>
+</tr>
+
+<tr>
+<td>29</td>
+<td>alert()</td>
+<td data-ar="إظهار رسالة للمستخدم." data-en="Displays a message to the user.">
+إظهار رسالة للمستخدم.
+</td>
+<td><code>alert("Hello World!");</code></td>
+</tr>
+
+<tr>
+<td>30</td>
+<td>confirm()</td>
+<td data-ar="إظهار نافذة تحتوي على خيار موافق أو إلغاء." data-en="Displays a dialog with OK and Cancel options.">
+إظهار نافذة تحتوي على خيار موافق أو إلغاء.
+</td>
+<td><code>let result = confirm("Do you want to continue?");<br>console.log(result);</code></td>
+</tr>
+
+<tr>
+<td>31</td>
+<td>Date()</td>
+<td data-ar="إنشاء كائن يمثل التاريخ والوقت." data-en="Creates an object representing a date and time.">
+إنشاء كائن يمثل التاريخ والوقت.
+</td>
+<td><code>let now = new Date();<br>console.log(now);</code></td>
+</tr>
+
+<tr>
+<td>32</td>
+<td>getFullYear()</td>
+<td data-ar="إرجاع السنة من كائن التاريخ." data-en="Returns the year from a Date object.">
+إرجاع السنة من كائن التاريخ.
+</td>
+<td><code>let now = new Date();<br>console.log(now.getFullYear());</code></td>
+</tr>
+
+<tr>
+<td>33</td>
+<td>getMonth()</td>
+<td data-ar="إرجاع رقم الشهر، حيث يناير يساوي 0." data-en="Returns the month number, where January is 0.">
+إرجاع رقم الشهر، حيث يناير يساوي 0.
+</td>
+<td><code>let now = new Date();<br>console.log(now.getMonth());</code></td>
+</tr>
+
+<tr>
+<td>34</td>
+<td>getDate()</td>
+<td data-ar="إرجاع رقم اليوم من الشهر." data-en="Returns the day of the month.">
+إرجاع رقم اليوم من الشهر.
+</td>
+<td><code>let now = new Date();<br>console.log(now.getDate());</code></td>
+</tr>
+
+<tr>
+<td>35</td>
+<td>setTimeout()</td>
+<td data-ar="تشغيل دالة مرة واحدة بعد فترة زمنية محددة." data-en="Runs a function once after a specified amount of time.">
+تشغيل دالة مرة واحدة بعد فترة زمنية محددة.
+</td>
+<td><code>setTimeout(function(){<br>alert("2 seconds passed");<br>}, 2000);</code></td>
+</tr>
+
+<tr>
+<td>36</td>
+<td>setInterval()</td>
+<td data-ar="تشغيل دالة بشكل متكرر كل فترة زمنية محددة." data-en="Runs a function repeatedly at a specified interval.">
+تشغيل دالة بشكل متكرر كل فترة زمنية محددة.
+</td>
+<td><code>setInterval(function(){<br>console.log("One second passed");<br>}, 1000);</code></td>
+</tr>
+
+<tr>
+<td>37</td>
+<td>clearInterval()</td>
+<td data-ar="إيقاف تنفيذ setInterval." data-en="Stops a running setInterval timer.">
+إيقاف تنفيذ setInterval.
+</td>
+<td><code>let id = setInterval(function(){<br>console.log("Running");<br>}, 1000);<br>clearInterval(id);</code></td>
+</tr>
+
+<tr>
+<td>38</td>
+<td>toFixed()</td>
+<td data-ar="تحديد عدد الأرقام بعد الفاصلة العشرية." data-en="Specifies the number of digits after the decimal point.">
+تحديد عدد الأرقام بعد الفاصلة العشرية.
+</td>
+<td><code>let num = 3.14159;<br>console.log(num.toFixed(2)); // 3.14</code></td>
+</tr>
+
+<tr>
+<td>39</td>
+<td>toString()</td>
+<td data-ar="تحويل القيمة إلى نص." data-en="Converts a value into a string.">
+تحويل القيمة إلى نص.
+</td>
+<td><code>let num = 123;<br>console.log(num.toString());</code></td>
+</tr>
+
+<tr>
+<td>40</td>
+<td>Number()</td>
+<td data-ar="تحويل قيمة إلى رقم." data-en="Converts a value into a number.">
+تحويل قيمة إلى رقم.
+</td>
+<td><code>let text = "42";<br>console.log(Number(text)); // 42</code></td>
+</tr>
+
+<tr>
+<td>41</td>
+<td>alert()</td>
+<td data-ar="عرض رسالة بسيطة للمستخدم." data-en="Displays a simple message to the user.">
+عرض رسالة بسيطة للمستخدم.
+</td>
+<td><code>alert("Hello World!");</code></td>
+</tr>
+
+<tr>
+<td>42</td>
+<td>console.warn()</td>
+<td data-ar="عرض تحذير في وحدة التحكم." data-en="Displays a warning in the console.">
+عرض تحذير في وحدة التحكم.
+</td>
+<td><code>console.warn("This is a warning!");</code></td>
+</tr>
+
+<tr>
+<td>43</td>
+<td>console.error()</td>
+<td data-ar="عرض خطأ في وحدة التحكم." data-en="Displays an error in the console.">
+عرض خطأ في وحدة التحكم.
+</td>
+<td><code>console.error("An error occurred!");</code></td>
+</tr>
+
+<tr>
+<td>44</td>
+<td>parseInt()</td>
+<td data-ar="تحويل النص إلى عدد صحيح." data-en="Converts a string into an integer.">
+تحويل النص إلى عدد صحيح.
+</td>
+<td><code>let text = "123";<br>console.log(parseInt(text)); // 123</code></td>
+</tr>
+
+<tr>
+<td>45</td>
+<td>parseFloat()</td>
+<td data-ar="تحويل النص إلى رقم عشري." data-en="Converts a string into a floating-point number.">
+تحويل النص إلى رقم عشري.
+</td>
+<td><code>let text = "3.14";<br>console.log(parseFloat(text)); // 3.14</code></td>
+</tr>
+
+<tr>
+<td>46</td>
+<td>isNaN()</td>
+<td data-ar="التحقق مما إذا كانت القيمة ليست رقمًا صالحًا." data-en="Checks whether a value is not a valid number.">
+التحقق مما إذا كانت القيمة ليست رقمًا صالحًا.
+</td>
+<td><code>console.log(isNaN("Hello")); // true<br>console.log(isNaN(42)); // false</code></td>
+</tr>
+
+<tr>
+<td>47</td>
+<td>toUpperCase() / toLowerCase()</td>
+<td data-ar="تغيير حالة الأحرف في النص." data-en="Changes the letter case of a string.">
+تغيير حالة الأحرف في النص.
+</td>
+<td><code>let text = "Hello World";<br>console.log(text.toUpperCase());<br>console.log(text.toLowerCase());</code></td>
+</tr>
+
+<tr>
+<td>48</td>
+<td>Date.now()</td>
+<td data-ar="إرجاع الوقت الحالي بالملي ثانية منذ 1 يناير 1970." data-en="Returns the current timestamp in milliseconds since January 1, 1970.">
+إرجاع الوقت الحالي بالملي ثانية منذ 1 يناير 1970.
+</td>
+<td><code>console.log(Date.now());</code></td>
+</tr>
+
+<tr>
+<td>49</td>
+<td>document.createElement()</td>
+<td data-ar="إنشاء عنصر HTML جديد باستخدام JavaScript." data-en="Creates a new HTML element using JavaScript.">
+إنشاء عنصر HTML جديد باستخدام JavaScript.
+</td>
+<td><code>let p = document.createElement("p");<br>p.innerText = "Hello World";<br>document.body.appendChild(p);</code></td>
+</tr>
+
+<tr>
+<td>50</td>
+<td>document.removeChild()</td>
+<td data-ar="حذف عنصر من الصفحة." data-en="Removes an element from the page.">
+حذف عنصر من الصفحة.
+</td>
+<td><code>let el = document.getElementById("title");<br>document.body.removeChild(el);</code></td>
+</tr>
+
+</tbody>
+</table>
+</div>
+
+<div class="footer" id="footerText">
+    JavaScript Learning Reference • 50 Functions & Methods
+</div>
+
+<script>
+function toggleLanguage() {
+
+    const body = document.body;
+    const button = document.getElementById("languageBtn");
+
+    const title = document.getElementById("pageTitle");
+    const description = document.getElementById("pageDescription");
+
+    const numberHeader = document.getElementById("numberHeader");
+    const functionHeader = document.getElementById("functionHeader");
+    const descriptionHeader = document.getElementById("descriptionHeader");
+    const codeHeader = document.getElementById("codeHeader");
+    const footer = document.getElementById("footerText");
+
+    const descriptions = document.querySelectorAll("[data-ar]");
+
+    if (!body.classList.contains("english")) {
+
+        body.classList.add("english");
+
+        document.documentElement.lang = "en";
+        document.documentElement.dir = "ltr";
+
+        button.textContent = "العربية";
+
+        title.textContent = "📘 JavaScript Functions Reference";
+        description.textContent =
+            "A learning reference containing 50 important JavaScript functions and methods with simple explanations and practical examples.";
+
+        numberHeader.textContent = "No.";
+        functionHeader.textContent = "Function / Method";
+        descriptionHeader.textContent = "Description";
+        codeHeader.textContent = "Code";
+
+        footer.textContent =
+            "JavaScript Learning Reference • 50 Functions & Methods";
+
+        descriptions.forEach(function(element) {
+            element.textContent = element.getAttribute("data-en");
+        });
+
+    } else {
+
+        body.classList.remove("english");
+
+        document.documentElement.lang = "ar";
+        document.documentElement.dir = "rtl";
+
+        button.textContent = "English";
+
+        title.textContent = "📘 جدول دوال JavaScript";
+        description.textContent =
+            "مرجع تعليمي يحتوي على 50 دالة وطريقة مهمة في JavaScript مع شرح مبسط وأمثلة عملية.";
+
+        numberHeader.textContent = "الرقم";
+        functionHeader.textContent = "الدالة / الطريقة";
+        descriptionHeader.textContent = "الشرح";
+        codeHeader.textContent = "الكود";
+
+        footer.textContent =
+            "مرجع تعلم JavaScript • 50 دالة وطريقة";
+
+        descriptions.forEach(function(element) {
+            element.textContent = element.getAttribute("data-ar");
+        });
+    }
+}
+</script>
+
+</body>
+</html>

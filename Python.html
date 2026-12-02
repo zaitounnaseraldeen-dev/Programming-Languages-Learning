@@ -1,0 +1,626 @@
+```html
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Python Functions | دوال بايثون</title>
+
+<style>
+    * {
+        box-sizing: border-box;
+    }
+
+    :root {
+        --bg-main: #0d0718;
+        --bg-card: #171027;
+        --bg-code: #0b0712;
+        --purple: #8b5cf6;
+        --purple-light: #a78bfa;
+        --purple-dark: #6d28d9;
+        --text: #f5f3ff;
+        --muted: #b8b1c9;
+        --border: rgba(167, 139, 250, 0.18);
+        --shadow: rgba(0, 0, 0, 0.35);
+    }
+
+    body {
+        font-family: Arial, "Segoe UI", sans-serif;
+        background:
+            radial-gradient(circle at top left, rgba(139, 92, 246, 0.18), transparent 35%),
+            radial-gradient(circle at bottom right, rgba(109, 40, 217, 0.15), transparent 35%),
+            var(--bg-main);
+        color: var(--text);
+        padding: 30px 20px;
+        line-height: 1.7;
+        margin: 0;
+        min-height: 100vh;
+    }
+
+    .top-bar {
+        max-width: 1100px;
+        margin: 0 auto 25px;
+        display: flex;
+        justify-content: flex-end;
+    }
+
+    .language-btn {
+        background: linear-gradient(135deg, var(--purple), var(--purple-dark));
+        color: white;
+        border: 1px solid rgba(255,255,255,0.15);
+        padding: 10px 18px;
+        border-radius: 10px;
+        cursor: pointer;
+        font-size: 15px;
+        font-weight: bold;
+        box-shadow: 0 8px 20px rgba(109, 40, 217, 0.3);
+        transition: 0.3s ease;
+    }
+
+    .language-btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 12px 25px rgba(139, 92, 246, 0.4);
+    }
+
+    header {
+        max-width: 1100px;
+        margin: 0 auto 35px;
+        text-align: center;
+        padding: 35px 20px;
+        background: linear-gradient(
+            135deg,
+            rgba(139, 92, 246, 0.16),
+            rgba(109, 40, 217, 0.06)
+        );
+        border: 1px solid var(--border);
+        border-radius: 20px;
+        box-shadow: 0 20px 50px var(--shadow);
+    }
+
+    header h1 {
+        margin: 0 0 10px;
+        font-size: clamp(28px, 5vw, 46px);
+        background: linear-gradient(
+            90deg,
+            #ffffff,
+            var(--purple-light)
+        );
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+    }
+
+    header p {
+        margin: 0;
+        color: var(--muted);
+        font-size: 17px;
+    }
+
+    .container {
+        max-width: 1100px;
+        margin: auto;
+    }
+
+    .function {
+        background: linear-gradient(
+            145deg,
+            rgba(23, 16, 39, 0.98),
+            rgba(18, 12, 30, 0.98)
+        );
+        border: 1px solid var(--border);
+        padding: 22px;
+        margin-bottom: 18px;
+        border-radius: 15px;
+        box-shadow: 0 10px 30px var(--shadow);
+        transition: transform 0.25s ease, border-color 0.25s ease;
+    }
+
+    .function:hover {
+        transform: translateY(-3px);
+        border-color: rgba(167, 139, 250, 0.45);
+    }
+
+    .func-header {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 12px;
+    }
+
+    .number {
+        min-width: 38px;
+        height: 38px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 10px;
+        background: linear-gradient(
+            135deg,
+            var(--purple),
+            var(--purple-dark)
+        );
+        font-weight: bold;
+        color: white;
+    }
+
+    .func-name {
+        font-weight: bold;
+        font-size: 21px;
+        color: var(--purple-light);
+        font-family: Consolas, monospace;
+    }
+
+    .func-desc {
+        color: var(--muted);
+        margin: 8px 0 15px;
+        font-size: 16px;
+    }
+
+    .example-title {
+        font-size: 14px;
+        color: #c4b5fd;
+        margin-bottom: 7px;
+        font-weight: bold;
+    }
+
+    .func-example {
+        background: var(--bg-code);
+        padding: 16px;
+        border-radius: 10px;
+        border: 1px solid rgba(167, 139, 250, 0.12);
+        font-family: Consolas, "Courier New", monospace;
+        white-space: pre-wrap;
+        overflow-x: auto;
+        color: #e9d5ff;
+        direction: ltr;
+        text-align: left;
+        font-size: 14px;
+        box-shadow: inset 0 0 20px rgba(139, 92, 246, 0.04);
+    }
+
+    footer {
+        max-width: 1100px;
+        margin: 40px auto 10px;
+        text-align: center;
+        color: #8f879e;
+        font-size: 14px;
+    }
+
+    @media (max-width: 700px) {
+        body {
+            padding: 18px 12px;
+        }
+
+        header {
+            padding: 25px 15px;
+        }
+
+        .function {
+            padding: 17px;
+        }
+
+        .func-name {
+            font-size: 18px;
+        }
+
+        .func-example {
+            font-size: 13px;
+        }
+    }
+</style>
+</head>
+
+<body>
+
+<div class="top-bar">
+    <button class="language-btn" onclick="toggleLanguage()">
+        🌐 English
+    </button>
+</div>
+
+<header>
+    <h1 id="pageTitle">ملخص دوال بايثون</h1>
+    <p id="pageDescription">
+        مجموعة من أهم الدوال والأوامر الأساسية في لغة Python مع أمثلة عملية.
+    </p>
+</header>
+
+<div class="container">
+
+    <!-- 1 -->
+    <div class="function">
+        <div class="func-header">
+            <div class="number">1</div>
+            <div class="func-name">print()</div>
+        </div>
+
+        <div class="func-desc">
+            تقوم هذه الدالة بعرض النصوص أو القيم على الشاشة.
+        </div>
+
+        <div class="example-title">مثال:</div>
+
+        <div class="func-example">print("Hello World")</div>
+    </div>
+
+
+    <!-- 2 -->
+    <div class="function">
+        <div class="func-header">
+            <div class="number">2</div>
+            <div class="func-name">input()</div>
+        </div>
+
+        <div class="func-desc">
+            تأخذ هذه الدالة إدخالًا من المستخدم وتعيده كنص.
+        </div>
+
+        <div class="example-title">مثال:</div>
+
+        <div class="func-example">name = input("ادخل اسمك: ")
+print(name)</div>
+    </div>
+
+
+    <!-- 3 -->
+    <div class="function">
+        <div class="func-header">
+            <div class="number">3</div>
+            <div class="func-name">len()</div>
+        </div>
+
+        <div class="func-desc">
+            تحسب هذه الدالة طول أي نص أو قائمة أو مجموعة.
+        </div>
+
+        <div class="example-title">مثال:</div>
+
+        <div class="func-example">my_list = [1, 2, 3, 4]
+print(len(my_list))</div>
+    </div>
+
+
+    <!-- 4 -->
+    <div class="function">
+        <div class="func-header">
+            <div class="number">4</div>
+            <div class="func-name">type()</div>
+        </div>
+
+        <div class="func-desc">
+            تعرض نوع المتغير سواء كان نصًا أو رقمًا أو قائمة أو غيره.
+        </div>
+
+        <div class="example-title">مثال:</div>
+
+        <div class="func-example">x = 10
+print(type(x))</div>
+    </div>
+
+
+    <!-- 5 -->
+    <div class="function">
+        <div class="func-header">
+            <div class="number">5</div>
+            <div class="func-name">int()</div>
+        </div>
+
+        <div class="func-desc">
+            تحول النصوص التي تمثل أرقامًا إلى أعداد صحيحة.
+        </div>
+
+        <div class="example-title">مثال:</div>
+
+        <div class="func-example">x = int("123")
+print(x)</div>
+    </div>
+
+
+    <!-- 6 -->
+    <div class="function">
+        <div class="func-header">
+            <div class="number">6</div>
+            <div class="func-name">float()</div>
+        </div>
+
+        <div class="func-desc">
+            تحول النصوص أو الأعداد الصحيحة إلى أعداد عشرية.
+        </div>
+
+        <div class="example-title">مثال:</div>
+
+        <div class="func-example">y = float("3.14")
+print(y)</div>
+    </div>
+
+
+    <!-- 7 -->
+    <div class="function">
+        <div class="func-header">
+            <div class="number">7</div>
+            <div class="func-name">str()</div>
+        </div>
+
+        <div class="func-desc">
+            تحول هذه الدالة أي قيمة إلى نص.
+        </div>
+
+        <div class="example-title">مثال:</div>
+
+        <div class="func-example">z = 100
+print(str(z))</div>
+    </div>
+
+
+    <!-- 8 -->
+    <div class="function">
+        <div class="func-header">
+            <div class="number">8</div>
+            <div class="func-name">list() & tuple()</div>
+        </div>
+
+        <div class="func-desc">
+            list تحول المجموعة إلى قائمة، و tuple تحول المجموعة إلى Tuple.
+        </div>
+
+        <div class="example-title">مثال:</div>
+
+        <div class="func-example">numbers = (1, 2, 3)
+
+my_list = list(numbers)
+my_tuple = tuple(my_list)
+
+print(my_list)
+print(my_tuple)</div>
+    </div>
+
+
+    <!-- 9 -->
+    <div class="function">
+        <div class="func-header">
+            <div class="number">9</div>
+            <div class="func-name">dict()</div>
+        </div>
+
+        <div class="func-desc">
+            تنشئ هذه الدالة قاموسًا يحتوي على أزواج من المفتاح والقيمة.
+        </div>
+
+        <div class="example-title">مثال:</div>
+
+        <div class="func-example">person = dict(name="Ali", age=15)
+print(person)</div>
+    </div>
+
+
+    <!-- 10 -->
+    <div class="function">
+        <div class="func-header">
+            <div class="number">10</div>
+            <div class="func-name">range() & for loop</div>
+        </div>
+
+        <div class="func-desc">
+            range تولد سلسلة من الأرقام، و for تستخدم للتكرار عليها.
+        </div>
+
+        <div class="example-title">مثال:</div>
+
+        <div class="func-example">for i in range(3):
+    print(i)</div>
+    </div>
+
+
+    <!-- 11 -->
+    <div class="function">
+        <div class="func-header">
+            <div class="number">11</div>
+            <div class="func-name">max() & min()</div>
+        </div>
+
+        <div class="func-desc">
+            max ترجع أكبر قيمة، و min ترجع أصغر قيمة في مجموعة من القيم.
+        </div>
+
+        <div class="example-title">مثال:</div>
+
+        <div class="func-example">numbers = [3, 10, 7]
+
+print(max(numbers))
+print(min(numbers))</div>
+    </div>
+
+
+    <!-- 12 -->
+    <div class="function">
+        <div class="func-header">
+            <div class="number">12</div>
+            <div class="func-name">sum() & sorted()</div>
+        </div>
+
+        <div class="func-desc">
+            sum تحسب مجموع العناصر، و sorted ترتب العناصر تصاعديًا.
+        </div>
+
+        <div class="example-title">مثال:</div>
+
+        <div class="func-example">numbers = [5, 1, 9, 3]
+
+print(sum(numbers))
+print(sorted(numbers))</div>
+    </div>
+
+
+    <!-- 13 -->
+    <div class="function">
+        <div class="func-header">
+            <div class="number">13</div>
+            <div class="func-name">if / elif / else</div>
+        </div>
+
+        <div class="func-desc">
+            تستخدم للتحكم في تنفيذ الأوامر حسب تحقق الشروط.
+        </div>
+
+        <div class="example-title">مثال:</div>
+
+        <div class="func-example">x = 10
+
+if x > 5:
+    print("أكبر من 5")
+elif x == 5:
+    print("يساوي 5")
+else:
+    print("أصغر من 5")</div>
+    </div>
+
+
+    <!-- 14 -->
+    <div class="function">
+        <div class="func-header">
+            <div class="number">14</div>
+            <div class="func-name">while loop</div>
+        </div>
+
+        <div class="func-desc">
+            تنفذ الكود بشكل متكرر طالما أن الشرط صحيح.
+        </div>
+
+        <div class="example-title">مثال:</div>
+
+        <div class="func-example">i = 0
+
+while i &lt; 3:
+    print(i)
+    i += 1</div>
+    </div>
+
+</div>
+
+<footer>
+    <span id="footerText">
+        Python Learning Guide • Educational Project
+    </span>
+</footer>
+
+
+<script>
+let currentLanguage = "ar";
+
+function toggleLanguage() {
+
+    const button = document.querySelector(".language-btn");
+
+    if (currentLanguage === "ar") {
+
+        currentLanguage = "en";
+
+        document.documentElement.lang = "en";
+        document.documentElement.dir = "ltr";
+
+        document.getElementById("pageTitle").textContent =
+            "Python Functions Summary";
+
+        document.getElementById("pageDescription").textContent =
+            "A collection of essential Python functions and commands with practical examples.";
+
+        button.textContent = "🌐 العربية";
+
+        document.querySelectorAll(".func-desc")[0].textContent =
+            "Displays text or values on the screen.";
+
+        document.querySelectorAll(".func-desc")[1].textContent =
+            "Takes input from the user and returns it as text.";
+
+        document.querySelectorAll(".func-desc")[2].textContent =
+            "Returns the length of a string, list, or collection.";
+
+        document.querySelectorAll(".func-desc")[3].textContent =
+            "Returns the data type of a variable.";
+
+        document.querySelectorAll(".func-desc")[4].textContent =
+            "Converts a value into an integer.";
+
+        document.querySelectorAll(".func-desc")[5].textContent =
+            "Converts a value into a floating-point number.";
+
+        document.querySelectorAll(".func-desc")[6].textContent =
+            "Converts a value into a string.";
+
+        document.querySelectorAll(".func-desc")[7].textContent =
+            "list converts a collection into a list, while tuple converts it into a tuple.";
+
+        document.querySelectorAll(".func-desc")[8].textContent =
+            "Creates a dictionary containing key-value pairs.";
+
+        document.querySelectorAll(".func-desc")[9].textContent =
+            "range generates a sequence of numbers, while for is used to iterate over them.";
+
+        document.querySelectorAll(".func-desc")[10].textContent =
+            "max returns the largest value, while min returns the smallest value.";
+
+        document.querySelectorAll(".func-desc")[11].textContent =
+            "sum calculates the total of the values, while sorted sorts them in ascending order.";
+
+        document.querySelectorAll(".func-desc")[12].textContent =
+            "Used to control code execution based on conditions.";
+
+        document.querySelectorAll(".func-desc")[13].textContent =
+            "Repeats the code as long as the condition remains true.";
+
+        document.querySelectorAll(".example-title").forEach(function(el) {
+            el.textContent = "Example:";
+        });
+
+        document.getElementById("footerText").textContent =
+            "Python Learning Guide • Educational Project";
+
+    } else {
+
+        currentLanguage = "ar";
+
+        document.documentElement.lang = "ar";
+        document.documentElement.dir = "rtl";
+
+        document.getElementById("pageTitle").textContent =
+            "ملخص دوال بايثون";
+
+        document.getElementById("pageDescription").textContent =
+            "مجموعة من أهم الدوال والأوامر الأساسية في لغة Python مع أمثلة عملية.";
+
+        button.textContent = "🌐 English";
+
+        const descriptions = [
+            "تقوم هذه الدالة بعرض النصوص أو القيم على الشاشة.",
+            "تأخذ هذه الدالة إدخالًا من المستخدم وتعيده كنص.",
+            "تحسب هذه الدالة طول أي نص أو قائمة أو مجموعة.",
+            "تعرض نوع المتغير سواء كان نصًا أو رقمًا أو قائمة أو غيره.",
+            "تحول النصوص التي تمثل أرقامًا إلى أعداد صحيحة.",
+            "تحول النصوص أو الأعداد الصحيحة إلى أعداد عشرية.",
+            "تحول هذه الدالة أي قيمة إلى نص.",
+            "list تحول المجموعة إلى قائمة، و tuple تحول المجموعة إلى Tuple.",
+            "تنشئ هذه الدالة قاموسًا يحتوي على أزواج من المفتاح والقيمة.",
+            "range تولد سلسلة من الأرقام، و for تستخدم للتكرار عليها.",
+            "max ترجع أكبر قيمة، و min ترجع أصغر قيمة في مجموعة من القيم.",
+            "sum تحسب مجموع العناصر، و sorted ترتب العناصر تصاعديًا.",
+            "تستخدم للتحكم في تنفيذ الأوامر حسب تحقق الشروط.",
+            "تنفذ الكود بشكل متكرر طالما أن الشرط صحيح."
+        ];
+
+        document.querySelectorAll(".func-desc").forEach(function(el, index) {
+            el.textContent = descriptions[index];
+        });
+
+        document.querySelectorAll(".example-title").forEach(function(el) {
+            el.textContent = "مثال:";
+        });
+
+        document.getElementById("footerText").textContent =
+            "دليل تعلم Python • مشروع تعليمي";
+    }
+}
+</script>
+
+</body>
+</html>
+```

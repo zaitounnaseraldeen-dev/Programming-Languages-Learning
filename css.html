@@ -1,0 +1,763 @@
+<!DOCTYPE html>
+
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>ملخص CSS مع الأمثلة | CSS Guide</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+:root {
+    --primary: #8b5cf6;
+    --primary-dark: #6d28d9;
+    --primary-light: #a78bfa;
+    --bg: #0f0a1f;
+    --card: #18112d;
+    --card-light: #21183a;
+    --text: #f5f3ff;
+    --muted: #c4b5fd;
+    --border: rgba(167, 139, 250, 0.2);
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background:
+        radial-gradient(circle at top left, rgba(139, 92, 246, 0.18), transparent 35%),
+        radial-gradient(circle at bottom right, rgba(109, 40, 217, 0.15), transparent 35%),
+        var(--bg);
+    color: var(--text);
+    margin: 0;
+    padding: 30px 20px;
+    line-height: 1.7;
+}
+
+/* Header */
+
+.header {
+    max-width: 1000px;
+    margin: 0 auto 35px;
+    text-align: center;
+}
+
+.header h1 {
+    margin: 0;
+    font-size: clamp(30px, 5vw, 48px);
+    background: linear-gradient(
+        90deg,
+        #c4b5fd,
+        #8b5cf6,
+        #a78bfa
+    );
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.header p {
+    color: #cbd5e1;
+    font-size: 17px;
+    margin-top: 10px;
+}
+
+/* Language button */
+
+.language-switcher {
+    position: fixed;
+    top: 20px;
+    left: 20px;
+    z-index: 1000;
+}
+
+.language-switcher button {
+    border: 1px solid var(--border);
+    background: rgba(24, 17, 45, 0.9);
+    color: white;
+    padding: 10px 16px;
+    border-radius: 10px;
+    cursor: pointer;
+    font-weight: bold;
+    backdrop-filter: blur(10px);
+    transition: 0.3s;
+}
+
+.language-switcher button:hover {
+    background: var(--primary-dark);
+    transform: translateY(-2px);
+}
+
+/* Sections */
+
+section {
+    max-width: 1000px;
+    margin: 25px auto;
+    padding: 28px;
+    background: rgba(24, 17, 45, 0.95);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    box-shadow:
+        0 15px 40px rgba(0, 0, 0, 0.25),
+        0 0 30px rgba(139, 92, 246, 0.05);
+    transition: 0.3s ease;
+}
+
+section:hover {
+    transform: translateY(-3px);
+    border-color: rgba(167, 139, 250, 0.4);
+}
+
+section h2 {
+    color: var(--primary-light);
+    margin-top: 0;
+    font-size: 25px;
+}
+
+.description {
+    color: #ddd6fe;
+    margin-bottom: 20px;
+}
+
+/* Theory / Practical layout */
+
+.lesson-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.theory,
+.practice {
+    background: var(--card-light);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 20px;
+}
+
+.theory h3,
+.practice h3 {
+    margin-top: 0;
+    color: #c4b5fd;
+}
+
+.theory p {
+    color: #e2e8f0;
+}
+
+/* Code */
+
+.example-code {
+    background: #0b0715;
+    border: 1px solid rgba(167, 139, 250, 0.18);
+    border-radius: 10px;
+    padding: 15px;
+    margin-top: 15px;
+    overflow-x: auto;
+    direction: ltr;
+    text-align: left;
+}
+
+.example-code code {
+    color: #ddd6fe;
+    font-family: Consolas, Monaco, monospace;
+    font-size: 14px;
+}
+
+/* Practical boxes */
+
+.demo {
+    min-height: 150px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 12px;
+    background: #100b20;
+    border: 1px dashed rgba(167, 139, 250, 0.3);
+    overflow: hidden;
+}
+
+/* 1 Color */
+
+.color-demo {
+    color: white;
+    background: #7c3aed;
+    padding: 20px;
+    border-radius: 10px;
+    font-weight: bold;
+}
+
+/* 2 Text */
+
+.text-demo {
+    font-size: 20px;
+    font-weight: bold;
+    text-align: center;
+    text-decoration: underline;
+}
+
+/* 3 Spacing */
+
+.spacing-demo {
+    width: 180px;
+    height: 90px;
+    margin: 15px;
+    padding: 20px;
+    background: #8b5cf6;
+    border-radius: 10px;
+}
+
+/* 4 Borders */
+
+.border-demo {
+    width: 180px;
+    height: 90px;
+    border: 3px solid #a78bfa;
+    border-radius: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* 5 Flex */
+
+.flex-demo {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    padding: 20px;
+}
+
+.flex-demo div {
+    background: #7c3aed;
+    padding: 15px 20px;
+    border-radius: 8px;
+    font-weight: bold;
+}
+
+/* 6 Position */
+
+.position-demo {
+    position: relative;
+    width: 100%;
+    height: 150px;
+}
+
+.position-box {
+    position: absolute;
+    top: 35px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 130px;
+    height: 70px;
+    background: #8b5cf6;
+    border-radius: 12px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* 7 Effects */
+
+.effect-demo {
+    width: 170px;
+    height: 100px;
+    background: #8b5cf6;
+    box-shadow: 0 0 25px rgba(139, 92, 246, 0.8);
+    border-radius: 12px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: 0.3s ease;
+}
+
+.effect-demo:hover {
+    transform: translateY(-8px) scale(1.03);
+}
+
+/* Footer */
+
+footer {
+    text-align: center;
+    color: #a78bfa;
+    margin: 40px 0 10px;
+}
+
+/* English mode */
+
+body.english {
+    direction: ltr;
+}
+
+body.english .language-switcher {
+    left: auto;
+    right: 20px;
+}
+
+body.english .header {
+    direction: ltr;
+}
+
+body.english section {
+    direction: ltr;
+}
+
+/* Responsive */
+
+@media (max-width: 700px) {
+
+    body {
+        padding: 20px 12px;
+    }
+
+    section {
+        padding: 20px;
+    }
+
+    .lesson-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .language-switcher {
+        position: static;
+        text-align: center;
+        margin-bottom: 20px;
+    }
+
+    body.english .language-switcher {
+        position: static;
+    }
+
+    .flex-demo {
+        flex-wrap: wrap;
+    }
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="language-switcher">
+    <button onclick="toggleLanguage()">English / عربي</button>
+</div>
+
+<header class="header">
+    <h1 id="title">ملخص CSS مع الأمثلة</h1>
+    <p id="subtitle">
+        تعلم أساسيات CSS من خلال شرح نظري وأمثلة عملية تفاعلية
+    </p>
+</header>
+
+<!-- 1 -->
+
+<section>
+<h2 class="section-title">1. اللون والخلفية</h2>
+
+<div class="lesson-grid">
+
+<div class="theory">
+<h3 class="theory-title">📚 الشرح النظري</h3>
+<p class="theory-text">
+تستخدم خصائص color و background-color لتغيير لون النص وخلفية العنصر.
+يمكنك استخدام أسماء الألوان أو HEX أو RGB أو غيرها.
+</p>
+
+<div class="example-code">
+<code>
+color: white;<br>
+background-color: blue;
+</code>
+</div>
+</div>
+
+<div class="practice">
+<h3 class="practice-title">🎨 مثال عملي</h3>
+
+<div class="demo">
+<div class="color-demo">
+CSS Color
+</div>
+</div>
+
+</div>
+
+</div>
+</section>
+
+<!-- 2 -->
+
+<section>
+<h2 class="section-title">2. النص والخط</h2>
+
+<div class="lesson-grid">
+
+<div class="theory">
+<h3 class="theory-title">📚 الشرح النظري</h3>
+
+<p class="theory-text">
+يمكن التحكم في حجم النص ونوع الخط وسمكه ومحاذاته باستخدام خصائص
+font-size و font-family و font-weight و text-align.
+</p>
+
+<div class="example-code">
+<code>
+font-size: 20px;<br>
+font-weight: bold;<br>
+text-align: center;<br>
+text-decoration: underline;
+</code>
+</div>
+</div>
+
+<div class="practice">
+<h3 class="practice-title">✍️ مثال عملي</h3>
+
+<div class="demo">
+<div class="text-demo">
+Styled CSS Text
+</div>
+</div>
+
+</div>
+
+</div>
+</section>
+
+<!-- 3 -->
+
+<section>
+<h2 class="section-title">3. المسافات والقياسات</h2>
+
+<div class="lesson-grid">
+
+<div class="theory">
+<h3 class="theory-title">📚 الشرح النظري</h3>
+
+<p class="theory-text">
+خاصية margin تتحكم بالمسافة خارج العنصر،
+بينما padding تتحكم بالمسافة داخل العنصر.
+أما width و height فتستخدمان لتحديد أبعاد العنصر.
+</p>
+
+<div class="example-code">
+<code>
+width: 180px;<br>
+height: 90px;<br>
+margin: 15px;<br>
+padding: 20px;
+</code>
+</div>
+</div>
+
+<div class="practice">
+<h3 class="practice-title">📦 مثال عملي</h3>
+
+<div class="demo">
+<div class="spacing-demo">
+Spacing
+</div>
+</div>
+
+</div>
+
+</div>
+</section>
+
+<!-- 4 -->
+
+<section>
+<h2 class="section-title">4. الحدود والزوايا</h2>
+
+<div class="lesson-grid">
+
+<div class="theory">
+<h3 class="theory-title">📚 الشرح النظري</h3>
+
+<p class="theory-text">
+خاصية border تضيف حدودًا حول العنصر، بينما border-radius
+تستخدم لجعل زوايا العنصر مستديرة.
+</p>
+
+<div class="example-code">
+<code>
+border: 3px solid purple;<br>
+border-radius: 20px;
+</code>
+</div>
+</div>
+
+<div class="practice">
+<h3 class="practice-title">🔲 مثال عملي</h3>
+
+<div class="demo">
+<div class="border-demo">
+Border
+</div>
+</div>
+
+</div>
+
+</div>
+</section>
+
+<!-- 5 -->
+
+<section>
+<h2 class="section-title">5. توزيع وتموضع العناصر - Flexbox</h2>
+
+<div class="lesson-grid">
+
+<div class="theory">
+<h3 class="theory-title">📚 الشرح النظري</h3>
+
+<p class="theory-text">
+Flexbox تساعدك على ترتيب العناصر بسهولة أفقيًا أو عموديًا.
+من أهم الخصائص justify-content و align-items و gap.
+</p>
+
+<div class="example-code">
+<code>
+display: flex;<br>
+justify-content: space-around;<br>
+align-items: center;<br>
+gap: 10px;
+</code>
+</div>
+</div>
+
+<div class="practice">
+<h3 class="practice-title">🧩 مثال عملي</h3>
+
+<div class="demo">
+
+<div class="flex-demo">
+<div>1</div>
+<div>2</div>
+<div>3</div>
+</div>
+
+</div>
+
+</div>
+
+</div>
+</section>
+
+<!-- 6 -->
+
+<section>
+<h2 class="section-title">6. المواقع والتحكم بالمكان</h2>
+
+<div class="lesson-grid">
+
+<div class="theory">
+<h3 class="theory-title">📚 الشرح النظري</h3>
+
+<p class="theory-text">
+تسمح خاصية position بالتحكم في موقع العنصر.
+يمكن استخدام relative و absolute و fixed و sticky
+حسب الحاجة.
+</p>
+
+<div class="example-code">
+<code>
+position: relative;<br>
+top: 20px;<br>
+left: 30px;
+</code>
+</div>
+</div>
+
+<div class="practice">
+<h3 class="practice-title">📍 مثال عملي</h3>
+
+<div class="demo">
+
+<div class="position-demo">
+<div class="position-box">
+Position
+</div>
+</div>
+
+</div>
+
+</div>
+
+</div>
+</section>
+
+<!-- 7 -->
+
+<section>
+<h2 class="section-title">7. المؤثرات واللمسات</h2>
+
+<div class="lesson-grid">
+
+<div class="theory">
+<h3 class="theory-title">📚 الشرح النظري</h3>
+
+<p class="theory-text">
+يمكن إضافة ظلال وحركات وانتقالات للعناصر باستخدام
+box-shadow و transition و transform.
+وهذه الخصائص تجعل التصميم أكثر تفاعلية واحترافية.
+</p>
+
+<div class="example-code">
+<code>
+box-shadow: 0 0 25px purple;<br>
+transition: 0.3s ease;<br>
+transform: translateY(-8px);
+</code>
+</div>
+</div>
+
+<div class="practice">
+<h3 class="practice-title">✨ جرّب بنفسك</h3>
+
+<div class="demo">
+
+<div class="effect-demo">
+Hover Me
+</div>
+
+</div>
+
+</div>
+
+</div>
+</section>
+
+<footer>
+<span id="footerText">
+CSS Learning Guide • Learn by understanding and practice
+</span>
+</footer>
+
+<script>
+
+let english = false;
+
+function toggleLanguage() {
+
+    english = !english;
+
+    document.body.classList.toggle("english", english);
+
+    if (english) {
+
+        document.documentElement.lang = "en";
+        document.documentElement.dir = "ltr";
+
+        document.getElementById("title").textContent =
+            "CSS Guide with Practical Examples";
+
+        document.getElementById("subtitle").textContent =
+            "Learn CSS fundamentals through theory and practical visual examples";
+
+        const sections = document.querySelectorAll("section");
+
+        const titles = [
+            "1. Colors and Backgrounds",
+            "2. Text and Fonts",
+            "3. Spacing and Dimensions",
+            "4. Borders and Rounded Corners",
+            "5. Layout and Flexbox",
+            "6. Positioning and Element Placement",
+            "7. Effects and Visual Touches"
+        ];
+
+        sections.forEach((section, i) => {
+            section.querySelector(".section-title").textContent = titles[i];
+        });
+
+        document.querySelectorAll(".theory-title").forEach(el => {
+            el.textContent = "📚 Theory";
+        });
+
+        document.querySelectorAll(".practice-title").forEach(el => {
+            el.textContent = "🎨 Practical Example";
+        });
+
+        const descriptions = [
+            "The color and background-color properties are used to change the text and background colors of an element. You can use color names, HEX, RGB, and more.",
+            "You can control text size, font type, weight, alignment, and decoration using font-size, font-family, font-weight, and text-align.",
+            "Margin controls the space outside an element, while padding controls the space inside it. Width and height define the element dimensions.",
+            "The border property adds a border around an element, while border-radius makes the corners rounded.",
+            "Flexbox makes it easy to arrange elements horizontally or vertically. Important properties include justify-content, align-items, and gap.",
+            "The position property lets you control where an element appears. You can use relative, absolute, fixed, or sticky positioning.",
+            "You can add shadows, animations, and smooth transitions using box-shadow, transition, and transform."
+        ];
+
+        document.querySelectorAll(".theory-text").forEach((el, i) => {
+            el.textContent = descriptions[i];
+        });
+
+        document.getElementById("footerText").textContent =
+            "CSS Learning Guide • Learn by understanding and practice";
+
+    } else {
+
+        document.documentElement.lang = "ar";
+        document.documentElement.dir = "rtl";
+
+        document.getElementById("title").textContent =
+            "ملخص CSS مع الأمثلة";
+
+        document.getElementById("subtitle").textContent =
+            "تعلم أساسيات CSS من خلال شرح نظري وأمثلة عملية تفاعلية";
+
+        const sections = document.querySelectorAll("section");
+
+        const titles = [
+            "1. اللون والخلفية",
+            "2. النص والخط",
+            "3. المسافات والقياسات",
+            "4. الحدود والزوايا",
+            "5. توزيع وتموضع العناصر - Flexbox",
+            "6. المواقع والتحكم بالمكان",
+            "7. المؤثرات واللمسات"
+        ];
+
+        sections.forEach((section, i) => {
+            section.querySelector(".section-title").textContent = titles[i];
+        });
+
+        document.querySelectorAll(".theory-title").forEach(el => {
+            el.textContent = "📚 الشرح النظري";
+        });
+
+        document.querySelectorAll(".practice-title").forEach(el => {
+            el.textContent = "🎨 مثال عملي";
+        });
+
+        const descriptions = [
+            "تستخدم خصائص color و background-color لتغيير لون النص وخلفية العنصر. يمكنك استخدام أسماء الألوان أو HEX أو RGB وغيرها.",
+            "يمكن التحكم في حجم النص ونوع الخط وسمكه ومحاذاته باستخدام خصائص font-size و font-family و font-weight و text-align.",
+            "خاصية margin تتحكم بالمسافة خارج العنصر، بينما padding تتحكم بالمسافة داخل العنصر. أما width و height فتستخدمان لتحديد أبعاد العنصر.",
+            "خاصية border تضيف حدودًا حول العنصر، بينما border-radius تستخدم لجعل زوايا العنصر مستديرة.",
+            "Flexbox تساعدك على ترتيب العناصر بسهولة أفقيًا أو عموديًا. من أهم الخصائص justify-content و align-items و gap.",
+            "تسمح خاصية position بالتحكم في موقع العنصر. يمكن استخدام relative و absolute و fixed و sticky حسب الحاجة.",
+            "يمكن إضافة ظلال وحركات وانتقالات للعناصر باستخدام box-shadow و transition و transform."
+        ];
+
+        document.querySelectorAll(".theory-text").forEach((el, i) => {
+            el.textContent = descriptions[i];
+        });
+
+        document.getElementById("footerText").textContent =
+            "CSS Learning Guide • Learn by understanding and practice";
+    }
+}
+
+</script>
+
+</body>
+</html>
